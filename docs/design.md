@@ -39,6 +39,10 @@ Get people of all ages to read more real books. The book is the main screen; the
 
 Each mission counts once, keeping the best result. Time, extra talk and repeats earn nothing. The server awards leaderboard points.
 
+## My books
+
+Three lists: reading now, finished and not started. A mission is finished once it earns a point. A book is finished when its finished missions cover every page, and the reader then collects its character as a badge. There are no badges for time or streaks. (Proposed by Srujan; Deveesh to confirm.)
+
 ## How it works
 
 The app sends one recording to `/talk` and gets one reply. The function keeps nothing between calls.

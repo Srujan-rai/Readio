@@ -31,7 +31,7 @@ Each mission is designed for at most 30 seconds of hook and 90 seconds of talk. 
 
 | Folder | What it holds |
 |---|---|
-| `apps/mobile` | The Expo app |
+| `apps/mobile` | The Expo app and its [guide](apps/mobile/README.md) |
 | `apps/api` | Backend guide, tests and live checks |
 | `supabase` | Edge Functions and database |
 | `packages` | Shared types and reading logic |

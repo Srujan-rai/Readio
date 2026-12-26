@@ -44,7 +44,7 @@ curl https://eqftcemiyxhjxtwutkgz.supabase.co/functions/v1/page-photo \
 
 ## Send the reader to the next pages
 
-Do this after `next: "goodnight"`. `nextMission` gives the rest of this book first, then the next book. Keep the list of finished missions on the phone.
+Do this after `next: "goodnight"`. `nextMission` gives the rest of this book first, then the next book. A mission is finished once it has earned a point. The [app guide](../mobile/README.md#my-books-and-badges) covers this list, My books and badges.
 
 ```ts
 import { nextMission } from "@readio/logic";
