@@ -14,9 +14,17 @@ function fakeFetch(replies: { status?: number; body?: unknown }[]) {
 
 const make = (fetcher: typeof fetch) => createSarvam({ apiKey: "test-key", fetcher, retryDelayMs: 0 });
 
+test("Hindi and Kannada come back in English, and English readers may mix languages", async () => {
+  const { calls, fetcher } = fakeFetch([{ body: { transcript: "x" } }]);
+  for (const language of ["hi-IN", "kn-IN", "en-IN"] as const) await make(fetcher).listen(new File(["x"], "a.m4a"), language);
+  const sent = (field: string) => calls.map(({ init }) => (init.body as FormData).get(field));
+  assert.deepEqual(sent("language_code"), ["hi-IN", "kn-IN", "unknown"]);
+  assert.deepEqual(sent("mode"), ["translate", "translate", "transcribe"]);
+});
+
 test("listen sends the clip and language to Saaras", async () => {
   const { calls, fetcher } = fakeFetch([{ body: { transcript: " It was the cat. " } }]);
-  assert.equal(await make(fetcher).listen(new File(["x"], "a.m4a")), "It was the cat.");
+  assert.equal(await make(fetcher).listen(new File(["x"], "a.m4a"), "en-IN"), "It was the cat.");
   const form = calls[0]!.init.body as FormData;
   assert.equal(calls[0]!.url, "https://api.sarvam.ai/speech-to-text");
   assert.equal(form.get("model"), "saaras:v4");
@@ -35,13 +43,13 @@ test("speak asks Bulbul for an MP3", async () => {
 
 test("a busy service is tried once more", async () => {
   const { calls, fetcher } = fakeFetch([{ status: 503 }, { body: { transcript: "hi" } }]);
-  assert.equal(await make(fetcher).listen(new File(["x"], "a.m4a")), "hi");
+  assert.equal(await make(fetcher).listen(new File(["x"], "a.m4a"), "en-IN"), "hi");
   assert.equal(calls.length, 2);
 });
 
 test("finished credits are not retried", async () => {
   const { calls, fetcher } = fakeFetch([{ status: 402 }]);
-  await assert.rejects(make(fetcher).listen(new File(["x"], "a.m4a")), SarvamError);
+  await assert.rejects(make(fetcher).listen(new File(["x"], "a.m4a"), "en-IN"), SarvamError);
   assert.equal(calls.length, 1);
 });
 

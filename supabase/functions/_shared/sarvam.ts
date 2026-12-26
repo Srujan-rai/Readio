@@ -8,7 +8,8 @@ export type Choice = { choice: string; confidence: number; probabilities: Record
 export type ChoiceQuestion = { type: "choice"; instructions: string; criteria: Record<string, string> };
 
 export type Sarvam = {
-  listen(audio: File): Promise<string>;
+  // English text for Hindi and Kannada speech, because Prism judges English far more reliably.
+  listen(audio: File, language: Language): Promise<string>;
   decide(state: unknown, questions: Record<string, ChoiceQuestion>): Promise<Record<string, Choice>>;
   writeLine(system: string, user: string): Promise<string>;
   speak(text: string, language: Language, speaker: string): Promise<string>;
@@ -43,12 +44,15 @@ export function createSarvam({ apiKey, fetcher = fetch, retryDelayMs = 400, time
   }
 
   return {
-    async listen(audio) {
+    async listen(audio, language) {
       const form = new FormData();
       form.set("file", audio);
       form.set("model", "saaras:v4");
-      // Readers may answer in a language other than the one they chose.
-      form.set("language_code", "unknown");
+      // Left to guess, Saaras sometimes hears short Hindi answers as Gujarati or Punjabi.
+      // English is the default choice, so those readers may still answer in another language.
+      const isEnglish = language === "en-IN";
+      form.set("language_code", isEnglish ? "unknown" : language);
+      form.set("mode", isEnglish ? "transcribe" : "translate");
       return (await post("/speech-to-text", form)).transcript.trim();
     },
 

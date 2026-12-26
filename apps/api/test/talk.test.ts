@@ -8,9 +8,9 @@ import { createTalkHandler } from "../../../supabase/functions/_shared/talk.ts";
 const pack: Pack = JSON.parse(readFileSync(new URL("../../../packs/pottering-pig/pack.json", import.meta.url), "utf8"));
 const sure = (choice: string): Choice => ({ choice, confidence: 0.98, probabilities: { [choice]: 0.98 } });
 
-type Fakes = { heard?: string; answers?: Record<string, Choice>; line?: string; broken?: (keyof Sarvam)[]; allow?: () => Promise<boolean>; save?: () => Promise<boolean> };
+type Fakes = { heard?: string; answers?: Record<string, Choice>; line?: string; broken?: (keyof Sarvam)[]; allow?: () => Promise<boolean>; save?: () => Promise<boolean>; book?: Pack };
 
-function setup({ heard = "It was the cat", answers = {}, line = "A cat? Show me!", broken = [], allow = async () => true, save = async () => false }: Fakes = {}) {
+function setup({ heard = "It was the cat", answers = {}, line = "A cat? Show me!", broken = [], allow = async () => true, save = async () => false, book = pack }: Fakes = {}) {
   const seen: string[] = [];
   const run = <T>(name: keyof Sarvam, input: unknown, output: T) => {
     seen.push(`${name} ${JSON.stringify(input)}`);
@@ -24,7 +24,7 @@ function setup({ heard = "It was the cat", answers = {}, line = "A cat? Show me!
     writeLine: async (system, user) => run("writeLine", { system, user }, line),
     speak: async (text) => run("speak", text, "bXAz"),
   };
-  const handler = createTalkHandler({ sarvam, packs: { [pack.id]: pack }, allow, saveCredit: async (_, credit) => (seen.push(`save ${JSON.stringify(credit)}`), save()) });
+  const handler = createTalkHandler({ sarvam, packs: { [book.id]: book }, allow, saveCredit: async (_, credit) => (seen.push(`save ${JSON.stringify(credit)}`), save()) });
   const send = async (fields: Record<string, string> = {}, audio: File | null = new File(["x"], "a.m4a", { type: "audio/mp4" })) => {
     const form = new FormData();
     const all = { packId: pack.id, missionId: "m2", language: "en-IN", step: "correction", attempt: "1", ...fields };
@@ -123,8 +123,20 @@ test("bad requests are refused before any Sarvam call", async () => {
     await send({ attempt: "3" }), await send({ step: "other" }), await send({ missionId: "m3" }),
     await send({}, null), await send({}, big), await send({}, picture),
   ]) assert.deepEqual([result.status, result.body.error], [400, "bad_request"]);
-  assert.equal((await send({ language: "hi-IN" })).body.error, "language_not_ready");
   assert.equal(seen.length, 0);
+});
+
+test("a book without checked text in a language says so", async () => {
+  const book: Pack = structuredClone(pack);
+  delete book.missions[1]!.question.text["hi-IN"];
+  const { seen, send } = setup({ book });
+  assert.deepEqual([(await send({ language: "hi-IN" })).body.error, seen.length], ["language_not_ready", 0]);
+});
+
+test("replies use the chosen language", async () => {
+  const wrong = { answers: { event: sure("none") } };
+  assert.match((await setup(wrong).send({ language: "hi-IN" })).body.replyText, /पेज 15/);
+  assert.match((await setup(wrong).send({ language: "kn-IN" })).body.replyText, /15ನೇ ಪುಟ/);
 });
 
 test("the web build may call it", async () => {
@@ -191,4 +203,23 @@ test("earned points are offered for saving, and the reply says if that worked", 
   assert.ok(!wrong.seen.some((call) => call.startsWith("save")));
   const broken = await setup({ save: async () => { throw new Error("offline"); } }).send();
   assert.deepEqual([broken.status, broken.body.points, broken.body.saved], [200, 24, false]);
+});
+
+test("Prism is told what the character's mistake was, and repeating it earns nothing", async () => {
+  const { seen, send } = setup({ answers: { event: sure("repeats_mistake") } });
+  const { body } = await send();
+  assert.deepEqual([body.eventId, body.points], [null, 0]);
+  assert.match(seen.find((call) => call.startsWith("decide"))!, /repeats_mistake.*It was the wind!/);
+});
+
+test("Hindi and Kannada replies use only checked text", async () => {
+  const { seen, send } = setup();
+  assert.equal((await send({ language: "hi-IN" })).body.replyText, "अरे! तो यह उसका काम था! मेरे बारे में मिनी की सोच क्यों बदल गई?");
+  assert.ok(!seen.some((call) => call.startsWith("writeLine")));
+});
+
+test("a right answer is not lost to a near tie", async () => {
+  const tells = (confidence: number): Choice => ({ choice: "no", confidence, probabilities: { no: confidence } });
+  assert.equal((await setup({ answers: { tells: tells(0.12) } }).send()).body.points, 24);
+  assert.equal((await setup({ answers: { tells: tells(0.7) } }).send()).body.points, 0);
 });

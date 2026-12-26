@@ -42,9 +42,9 @@ Each mission counts once, keeping the best result. Time, extra talk and repeats 
 
 The app sends one recording to `/talk` and gets one reply. The function keeps nothing between calls.
 
-1. **Saaras v4** turns speech into text.
+1. **Saaras v4** turns speech into text. Hindi and Kannada come back in English, because Prism judges English far more reliably.
 2. **Prism** checks safety, checks that the reader is telling the story, and picks the event they described. In live tests Sarvam-105B could be talked into giving points, so it does not judge.
-3. If the event is right, **Sarvam-105B Conversations** writes one short, happy reply. It sees only what the reader said and has 3 seconds. Every other reply is fixed text.
+3. If the event is right, **Sarvam-105B Conversations** writes one short, happy reply in English. It sees only what the reader said and has 3 seconds. Every other reply is fixed text, and so are all Hindi and Kannada replies, because the written ones often made no sense.
 4. **Bulbul v4 Flash** speaks the reply.
 
 The models see only events from pages the reader has finished, so they cannot spoil the rest. A worrying answer always gets a fixed reply that points to a trusted adult.
@@ -83,6 +83,7 @@ One folder per book: `packs/<book>/pack.json` and its art. No code is specific t
 - No audio, photos or transcripts are stored or logged.
 - The Sarvam key stays in Supabase secrets.
 - Sarvam's policy says its services are not directed to under-18s and need verifiable parental consent. Demo with adult voices. Ask Sarvam before any test with children or a release to families.
+- Email confirmation is off for the hackathon. Turn it on before a real release, or people can sign up with an email that is not theirs.
 - Turn off training on our data in Sarvam's account settings.
 
 ## If we are late
