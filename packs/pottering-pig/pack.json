@@ -1,0 +1,228 @@
+{
+  "id": "pottering-pig",
+  "title": "The Pottering Pig",
+  "credit": "Written by Rohit Kulkarni, illustrated by Priya Kuriyan. © Pratham Books, 2018. First published on StoryWeaver. Missions and questions added by Readio.",
+  "license": "CC BY 4.0",
+  "bookLanguage": "en-IN",
+  "character": {
+    "id": "lalita",
+    "name": "Lalita",
+    "persona": "Lalita, a cheerful, messy pet pig who lives with Mini Singh the potter and gets stories mixed up",
+    "voices": {
+      "en-IN": "aditi_en_stories",
+      "hi-IN": "ritu_hi_conversation",
+      "kn-IN": "chaitra_kn_conversation"
+    }
+  },
+  "events": [
+    {
+      "id": "lalita-makes-a-mess",
+      "pages": [
+        3,
+        7
+      ],
+      "action": "messy",
+      "description": "Lalita the pig makes a mess around the house: she pushes stones, digs up the garden, tears newspapers, spills water or chews the lilies."
+    },
+    {
+      "id": "mini-defends-lalita",
+      "pages": [
+        8,
+        8
+      ],
+      "action": "proud",
+      "description": "Mini refuses to lock or tie up Lalita because she never messes with his pots and jugs."
+    },
+    {
+      "id": "pots-found-broken",
+      "pages": [
+        10,
+        10
+      ],
+      "action": "shocked",
+      "description": "Mini finds his bowls, jugs, cups and teapots broken everywhere, without saying who did it."
+    },
+    {
+      "id": "mini-blames-lalita",
+      "pages": [
+        11,
+        13
+      ],
+      "action": "sad",
+      "description": "Mini gets angry with Lalita, blames her or ties her up under the bougainvillea."
+    },
+    {
+      "id": "cat-breaks-pots",
+      "pages": [
+        14,
+        15
+      ],
+      "action": "scared",
+      "description": "A large orange cat knocked over and broke the pots and jugs. The cat did it, not Lalita and not the wind."
+    },
+    {
+      "id": "mini-unties-lalita",
+      "pages": [
+        16,
+        16
+      ],
+      "action": "happy",
+      "description": "Mini unties Lalita, or Lalita chases the cat out of the pottery."
+    }
+  ],
+  "missions": [
+    {
+      "id": "m1",
+      "pages": [
+        2,
+        13
+      ],
+      "hook": {
+        "en-IN": "Something went wrong at the pottery, and I am all mixed up. Read pages 2 to 13. Find out how Mini felt about me.",
+        "hi-IN": "कुम्हार के यहाँ कुछ गड़बड़ हो गई है, और मुझे सब उल्टा-पुल्टा याद है। पेज 2 से 13 पढ़िए और पता लगाइए कि मिनी को मेरे बारे में कैसा लगा।",
+        "kn-IN": "ಮಡಕೆ ಮಾಡುವ ಜಾಗದಲ್ಲಿ ಏನೋ ಎಡವಟ್ಟಾಗಿದೆ, ನನಗೆ ಎಲ್ಲಾ ಗೊಂದಲವಾಗಿದೆ. 2ರಿಂದ 13ನೇ ಪುಟದವರೆಗೆ ಓದಿ. ಮಿನಿಗೆ ನನ್ನ ಬಗ್ಗೆ ಏನನಿಸಿತು ಅಂತ ಕಂಡುಹಿಡಿಯಿರಿ."
+      },
+      "correction": {
+        "eventId": "mini-blames-lalita",
+        "wrongIdea": {
+          "en-IN": "I remember! Mini was happy with me all day!",
+          "hi-IN": "मुझे याद आया! मिनी पूरे दिन मुझसे खुश था!",
+          "kn-IN": "ನನಗೆ ನೆನಪಾಯ್ತು! ಮಿನಿ ಇಡೀ ದಿನ ನನ್ನ ಮೇಲೆ ಖುಷಿಯಾಗಿದ್ದ!"
+        },
+        "lookAgain": {
+          "en-IN": "Hmm, I am still mixed up. Can you look at page 12 again?",
+          "hi-IN": "हम्म, मैं अब भी उलझन में हूँ। पेज 12 एक बार फिर देखिए ना?",
+          "kn-IN": "ಹ್ಮ್, ನನಗೆ ಇನ್ನೂ ಗೊಂದಲ. 12ನೇ ಪುಟವನ್ನು ಇನ್ನೊಮ್ಮೆ ನೋಡ್ತೀರಾ?"
+        },
+        "praise": {
+          "en-IN": "Oh! Now I remember. Poor me!",
+          "hi-IN": "अरे! अब याद आया। बेचारी मैं!",
+          "kn-IN": "ಓ! ಈಗ ನೆನಪಾಯ್ತು. ಪಾಪ ನಾನು!"
+        },
+        "cards": [
+          {
+            "eventId": "mini-blames-lalita",
+            "label": {
+              "en-IN": "Mini was angry and tied me up.",
+              "hi-IN": "मिनी ने गुस्से में मुझे बाँध दिया।",
+              "kn-IN": "ಮಿನಿ ಕೋಪದಿಂದ ನನ್ನನ್ನು ಕಟ್ಟಿಹಾಕಿದ."
+            }
+          },
+          {
+            "eventId": null,
+            "label": {
+              "en-IN": "Mini took me for a walk.",
+              "hi-IN": "मिनी मुझे घुमाने ले गया।",
+              "kn-IN": "ಮಿನಿ ನನ್ನನ್ನು ವಾಕಿಂಗ್ ಕರೆದುಕೊಂಡು ಹೋದ."
+            }
+          }
+        ]
+      },
+      "question": {
+        "text": {
+          "en-IN": "Why was Mini so sure that I did it?",
+          "hi-IN": "मिनी को इतना यक़ीन क्यों था कि यह मैंने ही किया?",
+          "kn-IN": "ನಾನೇ ಮಾಡಿದ್ದು ಅಂತ ಮಿನಿಗೆ ಅಷ್ಟು ಖಚಿತವಾಗಿ ಯಾಕೆ ಅನಿಸಿತು?"
+        },
+        "goodAnswer": "Any sensible reason, such as: Lalita always makes a mess, she was there, or Mini was too angry to think or listen."
+      },
+      "newWords": [
+        "potter",
+        "shattered",
+        "whimpers"
+      ],
+      "readAloud": {
+        "page": 13,
+        "line": "Lalita doesn't understand why she is tied up."
+      }
+    },
+    {
+      "id": "m2",
+      "pages": [
+        14,
+        17
+      ],
+      "hook": {
+        "en-IN": "Somebody broke the pots, and it was not me! Read pages 14 to 17. Find out who did it.",
+        "hi-IN": "किसी ने मटके तोड़ दिए, और वह मैं नहीं थी! पेज 14 से 17 पढ़िए और पता लगाइए कि किसने तोड़े।",
+        "kn-IN": "ಯಾರೋ ಮಡಕೆ ಒಡೆದಿದ್ದಾರೆ, ಅದು ನಾನಲ್ಲ! 14ರಿಂದ 17ನೇ ಪುಟದವರೆಗೆ ಓದಿ. ಯಾರು ಒಡೆದದ್ದು ಅಂತ ಕಂಡುಹಿಡಿಯಿರಿ."
+      },
+      "correction": {
+        "eventId": "cat-breaks-pots",
+        "wrongIdea": {
+          "en-IN": "I know who broke the pots. It was the wind!",
+          "hi-IN": "मुझे पता है मटके किसने तोड़े। हवा ने!",
+          "kn-IN": "ಮಡಕೆ ಒಡೆದದ್ದು ಯಾರು ಅಂತ ನನಗೆ ಗೊತ್ತು. ಗಾಳಿ!"
+        },
+        "lookAgain": {
+          "en-IN": "Hmm, are you sure? Can you look at page 15 again?",
+          "hi-IN": "हम्म, पक्का? पेज 15 एक बार फिर देखिए ना?",
+          "kn-IN": "ಹ್ಮ್, ಖಂಡಿತಾನಾ? 15ನೇ ಪುಟವನ್ನು ಇನ್ನೊಮ್ಮೆ ನೋಡ್ತೀರಾ?"
+        },
+        "praise": {
+          "en-IN": "Oh! So that is who it was!",
+          "hi-IN": "अरे! तो यह उसका काम था!",
+          "kn-IN": "ಓ! ಹಾಗಾದ್ರೆ ಮಾಡಿದ್ದು ಅದೇನಾ!"
+        },
+        "cards": [
+          {
+            "eventId": "cat-breaks-pots",
+            "label": {
+              "en-IN": "A big orange cat did it.",
+              "hi-IN": "एक बड़ी नारंगी बिल्ली ने तोड़े।",
+              "kn-IN": "ದೊಡ್ಡ ಕಿತ್ತಳೆ ಬಣ್ಣದ ಬೆಕ್ಕು ಒಡೆದದ್ದು."
+            }
+          },
+          {
+            "eventId": null,
+            "label": {
+              "en-IN": "The wind did it.",
+              "hi-IN": "हवा ने तोड़े।",
+              "kn-IN": "ಗಾಳಿ ಒಡೆದದ್ದು."
+            }
+          }
+        ]
+      },
+      "question": {
+        "text": {
+          "en-IN": "Why did Mini change his mind about me?",
+          "hi-IN": "मेरे बारे में मिनी की सोच क्यों बदल गई?",
+          "kn-IN": "ನನ್ನ ಬಗ್ಗೆ ಮಿನಿ ಮನಸ್ಸು ಯಾಕೆ ಬದಲಾಯ್ತು?"
+        },
+        "goodAnswer": "Any sensible reason, such as: he heard or saw the cat, the noise was not Lalita's, or he learned that Lalita did not do it."
+      },
+      "newWords": [
+        "pottery"
+      ],
+      "readAloud": {
+        "page": 14,
+        "line": "All day Mini works angrily and Lalita stays tied up."
+      }
+    },
+    {
+      "id": "m3",
+      "pages": [
+        2,
+        17
+      ],
+      "hook": {
+        "en-IN": "Read my whole book aloud to someone at home. Then ask what they thought was unfair.",
+        "hi-IN": "घर में किसी को मेरी पूरी किताब ज़ोर से पढ़कर सुनाइए। फिर पूछिए कि उन्हें कौन सी बात नाइंसाफ़ी लगी।",
+        "kn-IN": "ಮನೆಯಲ್ಲಿ ಯಾರಿಗಾದರೂ ನನ್ನ ಇಡೀ ಪುಸ್ತಕವನ್ನು ಗಟ್ಟಿಯಾಗಿ ಓದಿ ಹೇಳಿ. ಆಮೇಲೆ ಅವರಿಗೆ ಯಾವುದು ಅನ್ಯಾಯ ಅನಿಸಿತು ಅಂತ ಕೇಳಿ."
+      },
+      "question": {
+        "text": {
+          "en-IN": "What did that person think was unfair?",
+          "hi-IN": "उन्हें कौन सी बात नाइंसाफ़ी लगी?",
+          "kn-IN": "ಅವರಿಗೆ ಯಾವುದು ಅನ್ಯಾಯ ಅನಿಸಿತು?"
+        },
+        "goodAnswer": "Any opinion about what was unfair in the story, such as Lalita being blamed or tied up for something she did not do."
+      },
+      "newWords": [],
+      "readAloud": {
+        "page": 17,
+        "line": "Then Lalita goes right back to doing pig-headed things."
+      }
+    }
+  ]
+}

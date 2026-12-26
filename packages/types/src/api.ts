@@ -1,0 +1,30 @@
+import type { Language } from "./speech.ts";
+
+export type TalkStep = "correction" | "question";
+
+// Sent as multipart form fields, next to an `audio` file of 25 seconds at most.
+export type TalkFields = {
+  packId: string;
+  missionId: string;
+  language: Language;
+  step: TalkStep;
+  attempt: 1 | 2;
+};
+
+export type TalkNext = "continue" | "cards" | "goodnight" | "trusted_adult";
+
+export type TalkReply = {
+  heard: boolean;
+  eventId: string | null;
+  action: string;
+  replyText: string;
+  // MP3 in base64, or null when the voice failed and the app should show the text.
+  speech: string | null;
+  newWords: string[];
+  next: TalkNext;
+  points: number;
+  // True when the points were added to a logged-in reader's account.
+  saved: boolean;
+};
+
+export type ApiError = { error: "bad_request" | "language_not_ready" | "daily_limit" | "try_again" };
