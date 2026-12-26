@@ -25,4 +25,4 @@ export type TalkReply = {
   points: number;
 };
 
-export type ApiError = { error: "bad_request" | "language_not_ready" | "try_again" };
+export type ApiError = { error: "bad_request" | "language_not_ready" | "daily_limit" | "try_again" };
