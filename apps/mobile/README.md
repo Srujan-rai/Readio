@@ -15,7 +15,7 @@ Also needed: show each book's `credit` and `license` from its pack. The license 
 
 | Need | Use |
 |---|---|
-| Book data | `packs/<book>/pack.json`, typed as `Pack` in `packages/types` |
+| Book data | `books` from `packs/index.ts`, typed as `Pack` in `packages/types` |
 | Voice for the first lines | `packs/<book>/voice/`, see [below](#voice-files) |
 | Judge the reader's answer | `POST /talk` |
 | Picture cards | `POST /pick-card` |
@@ -78,15 +78,13 @@ packs/pottering-pig/voice/en-IN/m3-question.mp3    only when the mission has no 
 
 *The Pottering Pig* has `en-IN`, `hi-IN` and `kn-IN`. The other two books have `en-IN`. Each book's `voice/lines.json` lists its files and their text.
 
-Metro needs a fixed path in each `require`, so make one map in the app:
+[`packs/index.ts`](../../packs/index.ts) lists every book and voice for the app. A script makes it, so do not edit it.
 
 ```ts
-const voices = {
-  "pottering-pig/en-IN/m2-hook": require("../../../packs/pottering-pig/voice/en-IN/m2-hook.mp3"),
-};
-```
+import { books, voices } from "../../packs";   // adjust to where your file is
 
-Adjust the path to where your file is.
+const sound = voices[`${packId}/${language}/${missionId}-hook`]; // undefined when there is no voice yet
+```
 
 ## Points and progress
 
@@ -143,7 +141,7 @@ Add this to `dependencies` in the app's `package.json`, then run `pnpm install`:
 "@readio/types": "workspace:*"
 ```
 
-The shared code is TypeScript with `.ts` in its imports, so set `"allowImportingTsExtensions": true` and `"noEmit": true` in `tsconfig.json`. We have not tried these packages inside Expo yet. If Metro cannot load them, tell Srujan.
+The shared code is TypeScript with `.ts` in its imports, so set `"allowImportingTsExtensions": true` and `"noEmit": true` in `tsconfig.json`. Tested on Dec 26 with an Expo 58 blank TypeScript app: `expo export` for Android bundled the shared packages, all three books and the voice files, with no Metro config. It has not run on a phone yet.
 
 ## Rules to keep
 
