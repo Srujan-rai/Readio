@@ -131,3 +131,27 @@ test("the web build may call it", async () => {
   const response = await setup().handler(new Request("http://local/talk", { method: "OPTIONS" }));
   assert.equal(response.headers.get("access-control-allow-origin"), "*");
 });
+
+test("an oversized upload is stopped while it is still arriving", async () => {
+  const { seen, handler } = setup();
+  let sent = 0;
+  const body = new ReadableStream({
+    pull(controller) {
+      sent += 1;
+      if (sent > 200) controller.close();
+      else controller.enqueue(new Uint8Array(100_000));
+    },
+  });
+  const request = new Request("http://local/talk", {
+    method: "POST", body, duplex: "half", headers: { "content-type": "multipart/form-data; boundary=x" },
+  } as RequestInit);
+  assert.equal((await handler(request)).status, 400);
+  assert.ok(sent < 50, `read ${sent} chunks`);
+  assert.equal(seen.length, 0);
+});
+
+test("a very long transcript is cut before any model sees it", async () => {
+  const { seen, send } = setup({ heard: "a".repeat(50_000) });
+  await send();
+  for (const call of seen.filter((entry) => /^(decide|writeJson)/.test(entry))) assert.ok(call.length < 6_000, call.slice(0, 20));
+});

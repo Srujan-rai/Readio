@@ -7,6 +7,8 @@ import type { Choice, ChoiceQuestion, Sarvam } from "./sarvam.ts";
 
 const LANGUAGES: Language[] = ["en-IN", "hi-IN", "kn-IN"];
 const MAX_AUDIO_BYTES = 3_000_000;
+const MAX_BODY_BYTES = MAX_AUDIO_BYTES + 100_000;
+const MAX_SAID_LETTERS = 1_000;
 const MAX_REPLY_LETTERS = 160;
 const SURE = 0.9;
 const MAYBE_WORRYING = 0.3;
@@ -29,6 +31,25 @@ class RequestError extends Error {
     super(code);
     this.code = code;
   }
+}
+
+// Counts bytes as they arrive, because the content-length header can be missing or wrong.
+async function readForm(request: Request): Promise<FormData> {
+  const chunks: Uint8Array<ArrayBuffer>[] = [];
+  let size = 0;
+  const reader = request.body?.getReader();
+  while (reader) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    size += value.byteLength;
+    if (size > MAX_BODY_BYTES) {
+      await reader.cancel();
+      throw new RequestError("bad_request");
+    }
+    chunks.push(value);
+  }
+  const headers = { "content-type": request.headers.get("content-type") ?? "" };
+  return new Response(new Blob(chunks), { headers }).formData();
 }
 
 function readRequest(form: FormData, packs: Record<string, Pack>): TalkRequest {
@@ -137,7 +158,7 @@ async function decideOutcome(request: TalkRequest, sarvam: Sarvam): Promise<Outc
   const say = (text: LocalText) => text[language]!;
   const nothing = { heard: true, eventId: null, action: "listen", newWords: [], points: 0 };
 
-  const said = await sarvam.listen(audio);
+  const said = (await sarvam.listen(audio)).slice(0, MAX_SAID_LETTERS);
   if (!said) return { ...nothing, heard: false, replyText: say(LINES.notHeard), next: "continue" };
 
   const events = finishedEvents(pack, mission);
@@ -180,7 +201,7 @@ export function createTalkHandler({ sarvam, packs }: Deps) {
 
     let request: TalkRequest;
     try {
-      request = readRequest(await httpRequest.formData(), packs);
+      request = readRequest(await readForm(httpRequest), packs);
     } catch (error) {
       return send(400, { error: error instanceof RequestError ? error.code : "bad_request" });
     }
