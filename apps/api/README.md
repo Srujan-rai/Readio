@@ -35,6 +35,22 @@ curl https://eqftcemiyxhjxtwutkgz.supabase.co/functions/v1/read-aloud \
   -F packId=pottering-pig -F missionId=m2 -F "audio=@line.m4a;type=audio/mp4"
 ```
 
+**Page photo.** Another way to earn the read-aloud bonus. Ask for a photo of page `readAloud.page`. It takes about 5 to 10 seconds, so show a waiting state. Send a JPEG or PNG of 3 MB at most. The reply is `{ readable, passed, points, saved }`.
+
+```sh
+curl https://eqftcemiyxhjxtwutkgz.supabase.co/functions/v1/page-photo \
+  -F packId=pottering-pig -F missionId=m2 -F "photo=@page.jpg;type=image/jpeg"
+```
+
+## Stuck on a word
+
+The reader wakes the character and says the word. The reply is `{ heard, word, meaning, inScript, speech }`. `word` is `null` when it is not in the book's list, and `meaning` then says so. English only for now.
+
+```sh
+curl https://eqftcemiyxhjxtwutkgz.supabase.co/functions/v1/word-help \
+  -F packId=pottering-pig -F missionId=m1 -F language=en-IN -F "audio=@word.m4a;type=audio/mp4"
+```
+
 ## Login and leaderboard
 
 Only for readers aged 18 or over who want the leaderboard. Use `@supabase/supabase-js` with the project URL and its public key.
@@ -47,7 +63,7 @@ const { data: mine } = await supabase.from("credits").select();          // the 
 ```
 
 - Ask "Are you 18 or over?" before sign-up. The database refuses a profile without it.
-- When a reader is logged in, send `Authorization: Bearer <access token>` to all three endpoints. The server saves the points, and `saved` in the reply says if that worked.
+- When a reader is logged in, send `Authorization: Bearer <access token>` to `/talk`, `/pick-card`, `/read-aloud` and `/page-photo`. The server saves the points, and `saved` in the reply says if that worked.
 - Guests send nothing. Their points stay on the phone and do not move to an account later.
 
 ## Work on it
