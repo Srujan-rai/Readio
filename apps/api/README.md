@@ -15,8 +15,25 @@ curl https://eqftcemiyxhjxtwutkgz.supabase.co/functions/v1/talk \
 
 - The fields and the reply are described in [`docs/design.md`](../../docs/design.md) and typed in [`packages/types/src/api.ts`](../../packages/types/src/api.ts).
 - `speech` is an MP3 in base64. Save it to a file, then play it.
-- `en-IN`, `hi-IN` and `kn-IN` are ready. A book without checked text in a language returns `language_not_ready`.
+- Books: `pottering-pig` in `en-IN`, `hi-IN` and `kn-IN`. `ammachis-amazing-machines` and `mouse-in-the-house` in `en-IN` only for now.
+- A book without checked text in a language returns `language_not_ready`.
 - Limits for each day: 100 calls from one network address and 500 in total. After that the reply is `daily_limit`.
+
+## After the talk
+
+**Picture cards.** When `/talk` replies `next: "cards"`, show the mission's two cards. Send the picked card's `eventId`, which is `null` for the wrong one. The reply looks like `/talk`.
+
+```sh
+curl https://eqftcemiyxhjxtwutkgz.supabase.co/functions/v1/pick-card \
+  -d '{"packId":"pottering-pig","missionId":"m2","language":"en-IN","eventId":"cat-breaks-pots"}'
+```
+
+**Read-aloud bonus.** Ask the reader to read the mission's line: "Read me the first line on page 14." Take the page from `readAloud.page`. Never show `readAloud.line`, because the reader must open the book. The reply is `{ heard, passed, points, saved }`.
+
+```sh
+curl https://eqftcemiyxhjxtwutkgz.supabase.co/functions/v1/read-aloud \
+  -F packId=pottering-pig -F missionId=m2 -F "audio=@line.m4a;type=audio/mp4"
+```
 
 ## Login and leaderboard
 
@@ -30,16 +47,16 @@ const { data: mine } = await supabase.from("credits").select();          // the 
 ```
 
 - Ask "Are you 18 or over?" before sign-up. The database refuses a profile without it.
-- When a reader is logged in, send `Authorization: Bearer <access token>` to `/talk`. The server saves the points, and `saved` in the reply says if that worked.
+- When a reader is logged in, send `Authorization: Bearer <access token>` to all three endpoints. The server saves the points, and `saved` in the reply says if that worked.
 - Guests send nothing. Their points stay on the phone and do not move to an account later.
 
 ## Work on it
 
 ```sh
 pnpm test                                                    # free, uses fake Sarvam replies
-node --env-file=apps/api/.env apps/api/evals/talk.ts         # uses Sarvam credits; add 3 for three rounds, the most that fits in a minute
+node --env-file=apps/api/.env apps/api/evals/talk.ts         # uses Sarvam credits; add rounds and a book: `talk.ts 3 pottering-pig`
 node apps/api/evals/accounts.ts                               # checks accounts on the real project; settings are listed in the file
-pnpm supabase functions deploy talk --use-api                 # after `supabase login` and `supabase link`
+pnpm supabase functions deploy --use-api                 # after `supabase login` and `supabase link`
 ```
 
 `apps/api/.env` holds `SARVAM_API_KEY` and is never committed.
