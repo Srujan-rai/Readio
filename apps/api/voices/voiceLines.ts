@@ -11,3 +11,24 @@ export function voiceLines({ missions }: Pack): VoiceLine[] {
     ...(correction ? lines(`${id}-wrong-idea`, correction.wrongIdea) : lines(`${id}-question`, question.text)),
   ]);
 }
+
+// In the order readers should meet them.
+export const BOOKS = ["pottering-pig", "ammachis-amazing-machines", "mouse-in-the-house"];
+
+// One file for the app to import, because Metro needs a fixed path in every `require`.
+export function appIndex(packs: Pack[]): string {
+  const imports = packs.map(({ id }, index) => `import book${index + 1} from "./${id}/pack.json";`);
+  const voices = packs.flatMap((pack) => voiceLines(pack).map(({ file }) =>
+    `  "${pack.id}/${file.replace(".mp3", "")}": require("./${pack.id}/voice/${file}"),`));
+  return `// Made by apps/api/voices/make.ts. Do not edit by hand.
+import type { Pack } from "../packages/types/src/index.ts";
+${imports.join("\n")}
+
+export const books = [${packs.map((_, index) => `book${index + 1}`).join(", ")}] as unknown as Pack[];
+
+// Key: <book>/<language>/<mission>-<hook, wrong-idea or question>
+export const voices: Record<string, number> = {
+${voices.join("\n")}
+};
+`;
+}

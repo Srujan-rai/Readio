@@ -7,7 +7,7 @@ const root = new URL("../../../packs/", import.meta.url);
 
 const setup = readFileSync(new URL("../../../supabase/functions/_shared/setup.ts", import.meta.url), "utf8");
 
-for (const folder of readdirSync(root)) {
+for (const folder of readdirSync(root, { withFileTypes: true }).filter((entry) => entry.isDirectory()).map(({ name }) => name)) {
   const pack: Pack = JSON.parse(readFileSync(new URL(`${folder}/pack.json`, root), "utf8"));
 
   test(`${folder}: every answer is inside the pages the reader was given`, () => {
