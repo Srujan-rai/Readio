@@ -10,6 +10,8 @@ export type ChoiceQuestion = { type: "choice"; instructions: string; criteria: R
 export type Sarvam = {
   // English text for Hindi and Kannada speech, because Prism judges English far more reliably.
   listen(audio: File, language: Language): Promise<string>;
+  // The exact words, in the language they were read in.
+  transcribe(audio: File, language: Language): Promise<string>;
   decide(state: unknown, questions: Record<string, ChoiceQuestion>): Promise<Record<string, Choice>>;
   writeLine(system: string, user: string): Promise<string>;
   speak(text: string, language: Language, speaker: string): Promise<string>;
@@ -43,18 +45,21 @@ export function createSarvam({ apiKey, fetcher = fetch, retryDelayMs = 400, time
     return post(path, body, { retry: false, timeout });
   }
 
+  async function hear(audio: File, languageCode: Language | "unknown", mode: "transcribe" | "translate"): Promise<string> {
+    const form = new FormData();
+    form.set("file", audio);
+    form.set("model", "saaras:v4");
+    form.set("language_code", languageCode);
+    form.set("mode", mode);
+    return (await post("/speech-to-text", form)).transcript.trim();
+  }
+
   return {
-    async listen(audio, language) {
-      const form = new FormData();
-      form.set("file", audio);
-      form.set("model", "saaras:v4");
-      // Left to guess, Saaras sometimes hears short Hindi answers as Gujarati or Punjabi.
-      // English is the default choice, so those readers may still answer in another language.
-      const isEnglish = language === "en-IN";
-      form.set("language_code", isEnglish ? "unknown" : language);
-      form.set("mode", isEnglish ? "transcribe" : "translate");
-      return (await post("/speech-to-text", form)).transcript.trim();
-    },
+    // Left to guess, Saaras sometimes hears short Hindi answers as Gujarati or Punjabi.
+    // English is the default choice, so those readers may still answer in another language.
+    listen: (audio, language) => (language === "en-IN" ? hear(audio, "unknown", "transcribe") : hear(audio, language, "translate")),
+
+    transcribe: (audio, language) => hear(audio, language, "transcribe"),
 
     async decide(state, questions) {
       return (await post("/v2/systemone", { model: "sarvam-prism", state, questions })).answers;

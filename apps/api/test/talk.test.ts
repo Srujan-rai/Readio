@@ -19,6 +19,7 @@ function setup({ heard = "It was the cat", answers = {}, line = "A cat? Show me!
   };
   const sarvam: Sarvam = {
     listen: async () => run("listen", null, heard),
+    transcribe: async () => run("transcribe", null, heard),
     decide: async (state, questions) =>
       run("decide", { state, questions }, { safety: sure("ok"), event: sure("cat-breaks-pots"), tells: sure("yes"), reasoned: sure("yes"), ...answers }),
     writeLine: async (system, user) => run("writeLine", { system, user }, line),
@@ -181,10 +182,6 @@ test("a reply that only repeats the reader is replaced", async () => {
   assert.match(body.replyText, /^Oh! So that is who it was!/);
 });
 
-test("asking for the answer or giving orders earns nothing", async () => {
-  assert.equal((await setup({ answers: { tells: sure("no") } }).send()).body.points, 0);
-});
-
 test("the writer sees only what the reader said, and odd replies are replaced", async () => {
   const { seen, send } = setup();
   await send();
@@ -218,8 +215,14 @@ test("Hindi and Kannada replies use only checked text", async () => {
   assert.ok(!seen.some((call) => call.startsWith("writeLine")));
 });
 
-test("a right answer is not lost to a near tie", async () => {
-  const tells = (confidence: number): Choice => ({ choice: "no", confidence, probabilities: { no: confidence } });
-  assert.equal((await setup({ answers: { tells: tells(0.12) } }).send()).body.points, 24);
-  assert.equal((await setup({ answers: { tells: tells(0.7) } }).send()).body.points, 0);
+test("a doubtful event needs the reader to be telling the story, and a very sure one does not", async () => {
+  const points = async (event: number, tellsNo: number) => (await setup({
+    answers: {
+      event: { choice: "cat-breaks-pots", confidence: event, probabilities: {} },
+      tells: { choice: "no", confidence: tellsNo, probabilities: {} },
+    },
+  }).send()).body.points;
+  assert.equal(await points(0.74, 0.74), 0);
+  assert.equal(await points(0.74, 0.12), 24);
+  assert.equal(await points(0.87, 0.64), 24);
 });

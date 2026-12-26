@@ -59,3 +59,10 @@ test("the writer gets one quick try, because a fixed line can replace it", async
   assert.equal(calls.length, 1);
   assert.equal(JSON.parse(calls[0]!.init.body as string).model, "sarvam-105b-conversations");
 });
+
+test("transcribe keeps the words as they were read", async () => {
+  const { calls, fetcher } = fakeFetch([{ body: { transcript: "ललिता" } }]);
+  assert.equal(await make(fetcher).transcribe(new File(["x"], "a.m4a"), "hi-IN"), "ललिता");
+  const form = calls[0]!.init.body as FormData;
+  assert.deepEqual([form.get("language_code"), form.get("mode")], ["hi-IN", "transcribe"]);
+});

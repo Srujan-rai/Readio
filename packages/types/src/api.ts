@@ -27,4 +27,12 @@ export type TalkReply = {
   saved: boolean;
 };
 
+// Reply of `/pick-card` is a TalkReply. A `null` event is the wrong card.
+export type PickCardFields = { packId: string; missionId: string; language: Language; eventId: string | null };
+
+// Sent as multipart form fields, next to an `audio` file.
+export type ReadAloudFields = { packId: string; missionId: string };
+
+export type ReadAloudReply = { heard: boolean; passed: boolean; points: number; saved: boolean };
+
 export type ApiError = { error: "bad_request" | "language_not_ready" | "daily_limit" | "try_again" };
