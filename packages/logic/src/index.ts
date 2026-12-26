@@ -1,3 +1,4 @@
 export { countReadWords, splitWords } from "./readingProgress.ts";
 export { tiltToShift } from "./tiltToShift.ts";
 export { missionPoints } from "./missionPoints.ts";
+export { findWord, pageHasLine } from "./findText.ts";
