@@ -3,6 +3,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test 'packages/*/test/*.test.ts'"
+    "test": "node --test 'packages/*/test/*.test.ts' 'apps/api/test/*.test.ts'"
+  },
+  "devDependencies": {
+    "supabase": "^3.8.0"
   }
 }
