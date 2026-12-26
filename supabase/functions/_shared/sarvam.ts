@@ -1,4 +1,4 @@
-import type { Language } from "../../../../../packages/types/src/index.ts";
+import type { Language } from "../../../packages/types/src/index.ts";
 
 const BASE_URL = "https://api.sarvam.ai";
 const WRITER_TIMEOUT_MS = 3_000;

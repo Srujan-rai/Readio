@@ -1,4 +1,4 @@
-import type { LocalText } from "../../../../../packages/types/src/index.ts";
+import type { LocalText } from "../../../packages/types/src/index.ts";
 
 // Fixed replies. Add a language only after a fluent speaker has checked it.
 export const LINES = {

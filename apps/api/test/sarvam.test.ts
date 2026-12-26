@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { createSarvam, SarvamError } from "../supabase/functions/_shared/sarvam.ts";
+import { createSarvam, SarvamError } from "../../../supabase/functions/_shared/sarvam.ts";
 
 function fakeFetch(replies: { status?: number; body?: unknown }[]) {
   const calls: { url: string; init: RequestInit }[] = [];

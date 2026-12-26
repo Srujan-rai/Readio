@@ -1,7 +1,7 @@
-import { missionPoints, splitWords } from "../../../../../packages/logic/src/index.ts";
+import { missionPoints, splitWords } from "../../../packages/logic/src/index.ts";
 import type {
   ApiError, Language, LocalText, Mission, Pack, StoryEvent, TalkFields, TalkReply,
-} from "../../../../../packages/types/src/index.ts";
+} from "../../../packages/types/src/index.ts";
 import { LINES } from "./lines.ts";
 import type { Choice, ChoiceQuestion, Sarvam } from "./sarvam.ts";
 

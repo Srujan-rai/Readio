@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { createLimiter } from "../supabase/functions/_shared/limits.ts";
+import { createLimiter } from "../../../supabase/functions/_shared/limits.ts";
 
 function setup(answer: Response | Error) {
   const calls: { url: string; init: RequestInit }[] = [];

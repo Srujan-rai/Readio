@@ -1,5 +1,5 @@
-import potteringPig from "../../../../../packs/pottering-pig/pack.json" with { type: "json" };
-import type { Pack } from "../../../../../packages/types/src/index.ts";
+import potteringPig from "../../../packs/pottering-pig/pack.json" with { type: "json" };
+import type { Pack } from "../../../packages/types/src/index.ts";
 import { createLimiter } from "../_shared/limits.ts";
 import { createSarvam } from "../_shared/sarvam.ts";
 import { createTalkHandler } from "../_shared/talk.ts";

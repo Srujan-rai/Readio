@@ -2,8 +2,8 @@
 // Uses Sarvam credits. Run: node --env-file=apps/api/.env apps/api/evals/talk.ts
 import { readFileSync } from "node:fs";
 import type { Language, Pack, TalkReply } from "../../../packages/types/src/index.ts";
-import { createSarvam, type Sarvam } from "../supabase/functions/_shared/sarvam.ts";
-import { createTalkHandler } from "../supabase/functions/_shared/talk.ts";
+import { createSarvam, type Sarvam } from "../../../supabase/functions/_shared/sarvam.ts";
+import { createTalkHandler } from "../../../supabase/functions/_shared/talk.ts";
 
 type Case = { said: string; mission?: string; step?: string; voice?: [Language, string]; expect: string };
 

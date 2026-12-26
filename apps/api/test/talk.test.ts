@@ -2,8 +2,8 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import type { Pack, TalkReply } from "../../../packages/types/src/index.ts";
-import { SarvamError, type Choice, type Sarvam } from "../supabase/functions/_shared/sarvam.ts";
-import { createTalkHandler } from "../supabase/functions/_shared/talk.ts";
+import { SarvamError, type Choice, type Sarvam } from "../../../supabase/functions/_shared/sarvam.ts";
+import { createTalkHandler } from "../../../supabase/functions/_shared/talk.ts";
 
 const pack: Pack = JSON.parse(readFileSync(new URL("../../../packs/pottering-pig/pack.json", import.meta.url), "utf8"));
 const sure = (choice: string): Choice => ({ choice, confidence: 0.98, probabilities: { [choice]: 0.98 } });
