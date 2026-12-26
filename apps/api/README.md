@@ -15,7 +15,7 @@ curl https://eqftcemiyxhjxtwutkgz.supabase.co/functions/v1/talk \
 
 - The fields and the reply are described in [`docs/design.md`](../../docs/design.md) and typed in [`packages/types/src/api.ts`](../../packages/types/src/api.ts).
 - `speech` is an MP3 in base64. Save it to a file, then play it.
-- Only `en-IN` is ready. Hindi and Kannada return `language_not_ready` until their text is checked.
+- `en-IN`, `hi-IN` and `kn-IN` are ready. A book without checked text in a language returns `language_not_ready`.
 - Limits for each day: 100 calls from one network address and 500 in total. After that the reply is `daily_limit`.
 
 ## Login and leaderboard
@@ -37,7 +37,7 @@ const { data: mine } = await supabase.from("credits").select();          // the 
 
 ```sh
 pnpm test                                                    # free, uses fake Sarvam replies
-node --env-file=apps/api/.env apps/api/evals/talk.ts         # uses Sarvam credits
+node --env-file=apps/api/.env apps/api/evals/talk.ts         # uses Sarvam credits; add 3 for three rounds, the most that fits in a minute
 node apps/api/evals/accounts.ts                               # checks accounts on the real project; settings are listed in the file
 pnpm supabase functions deploy talk --use-api                 # after `supabase login` and `supabase link`
 ```
