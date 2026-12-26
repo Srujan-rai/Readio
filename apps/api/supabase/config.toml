@@ -1,0 +1,5 @@
+project_id = "readio"
+
+# Guests can talk without logging in, so there is no user token to check.
+[functions.talk]
+verify_jwt = false
