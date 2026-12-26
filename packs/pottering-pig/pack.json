@@ -1,0 +1,80 @@
+{
+  "id": "pottering-pig",
+  "title": "The Pottering Pig",
+  "credit": "Written by Rohit Kulkarni, illustrated by Priya Kuriyan. © Pratham Books, 2018. First published on StoryWeaver. Missions and questions added by Readio.",
+  "license": "CC BY 4.0",
+  "bookLanguage": "en-IN",
+  "character": {
+    "id": "lalita",
+    "name": "Lalita",
+    "persona": "Lalita, a cheerful, messy pet pig who lives with Mini Singh the potter and gets stories mixed up",
+    "voices": {
+      "en-IN": "aditi_en_stories",
+      "hi-IN": "ritu_hi_conversation",
+      "kn-IN": "chaitra_kn_conversation"
+    }
+  },
+  "events": [
+    { "id": "lalita-makes-a-mess", "pages": [3, 7], "action": "messy", "description": "Lalita the pig makes a mess around the house: she pushes stones, digs up the garden, tears newspapers, spills water or chews the lilies." },
+    { "id": "mini-defends-lalita", "pages": [8, 8], "action": "proud", "description": "Mini refuses to lock or tie up Lalita because she never messes with his pots and jugs." },
+    { "id": "pots-found-broken", "pages": [10, 10], "action": "shocked", "description": "Mini finds his bowls, jugs, cups and teapots broken everywhere, without saying who did it." },
+    { "id": "mini-blames-lalita", "pages": [11, 13], "action": "sad", "description": "Mini gets angry with Lalita, blames her or ties her up under the bougainvillea." },
+    { "id": "cat-breaks-pots", "pages": [14, 15], "action": "scared", "description": "A large orange cat knocked over and broke the pots and jugs. The cat did it, not Lalita and not the wind." },
+    { "id": "mini-unties-lalita", "pages": [16, 16], "action": "happy", "description": "Mini unties Lalita, or Lalita chases the cat out of the pottery." }
+  ],
+  "missions": [
+    {
+      "id": "m1",
+      "pages": [2, 13],
+      "hook": { "en-IN": "Something went wrong at the pottery, and I am all mixed up. Read pages 2 to 13. Find out how Mini felt about me." },
+      "correction": {
+        "eventId": "mini-blames-lalita",
+        "wrongIdea": { "en-IN": "I remember! Mini was happy with me all day!" },
+        "lookAgain": { "en-IN": "Hmm, I am still mixed up. Can you look at page 12 again?" },
+        "praise": { "en-IN": "Oh! Now I remember. Poor me!" },
+        "cards": [
+          { "eventId": "mini-blames-lalita", "label": { "en-IN": "Mini was angry and tied me up." } },
+          { "eventId": null, "label": { "en-IN": "Mini took me for a walk." } }
+        ]
+      },
+      "question": {
+        "text": { "en-IN": "Why was Mini so sure that I did it?" },
+        "goodAnswer": "Any sensible reason, such as: Lalita always makes a mess, she was there, or Mini was too angry to think or listen."
+      },
+      "newWords": ["potter", "shattered", "whimpers"],
+      "readAloud": { "page": 13, "line": "Lalita doesn't understand why she is tied up." }
+    },
+    {
+      "id": "m2",
+      "pages": [14, 17],
+      "hook": { "en-IN": "Somebody broke the pots, and it was not me! Read pages 14 to 17. Find out who did it." },
+      "correction": {
+        "eventId": "cat-breaks-pots",
+        "wrongIdea": { "en-IN": "I know who broke the pots. It was the wind!" },
+        "lookAgain": { "en-IN": "Hmm, are you sure? Can you look at page 15 again?" },
+        "praise": { "en-IN": "Oh! So that is who it was!" },
+        "cards": [
+          { "eventId": "cat-breaks-pots", "label": { "en-IN": "A big orange cat did it." } },
+          { "eventId": null, "label": { "en-IN": "The wind did it." } }
+        ]
+      },
+      "question": {
+        "text": { "en-IN": "Why did Mini change his mind about me?" },
+        "goodAnswer": "Any sensible reason, such as: he heard or saw the cat, the noise was not Lalita's, or he learned that Lalita did not do it."
+      },
+      "newWords": ["pottery"],
+      "readAloud": { "page": 14, "line": "All day Mini works angrily and Lalita stays tied up." }
+    },
+    {
+      "id": "m3",
+      "pages": [2, 17],
+      "hook": { "en-IN": "Read my whole book aloud to someone at home. Then ask what they thought was unfair." },
+      "question": {
+        "text": { "en-IN": "What did that person think was unfair?" },
+        "goodAnswer": "Any opinion about what was unfair in the story, such as Lalita being blamed or tied up for something she did not do."
+      },
+      "newWords": [],
+      "readAloud": { "page": 17, "line": "Then Lalita goes right back to doing pig-headed things." }
+    }
+  ]
+}
