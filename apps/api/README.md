@@ -83,6 +83,7 @@ const { data: mine } = await supabase.from("credits").select();          // the 
 pnpm test                                                    # free, uses fake Sarvam replies
 node --env-file=apps/api/.env apps/api/evals/talk.ts         # uses Sarvam credits; add rounds and a book: `talk.ts 3 pottering-pig`
 node apps/api/evals/accounts.ts                               # checks accounts on the real project; settings are listed in the file
+node --env-file=apps/api/.env apps/api/voices/make.ts        # uses Sarvam credits; run after changing a hook or wrong idea
 pnpm supabase functions deploy --use-api                 # after `supabase login` and `supabase link`
 ```
 

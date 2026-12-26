@@ -16,6 +16,7 @@ Also needed: show each book's `credit` and `license` from its pack. The license 
 | Need | Use |
 |---|---|
 | Book data | `packs/<book>/pack.json`, typed as `Pack` in `packages/types` |
+| Voice for the first lines | `packs/<book>/voice/`, see [below](#voice-files) |
 | Judge the reader's answer | `POST /talk` |
 | Picture cards | `POST /pick-card` |
 | Bonus proof | `POST /read-aloud` or `POST /page-photo` |
@@ -28,19 +29,18 @@ Base URL: `https://eqftcemiyxhjxtwutkgz.supabase.co/functions/v1`. Request and r
 
 **Not ready:**
 
-- **Voice for the hook and `wrongIdea`.** The endpoints only speak replies. Show these two as text for now.
 - **Pictures and character art.** None are in the repo.
 - **Hindi and Kannada for books 2 and 3.** `hook[language]` is missing until Srujan has checked the text, so hide a book when its first mission has no `hook` in the reader's language.
 
 ## One mission, screen by screen
 
-1. **Hook.** Show `mission.hook[language]` and the page range.
+1. **Hook.** Play `<mission>-hook.mp3`. Show `mission.hook[language]` and the page range.
 2. **Read.** The character sleeps. No sound, no notifications. One button: "I have read it".
-3. **Talk, correction.** Show `mission.correction.wrongIdea[language]`. Record while the button is held, 25 seconds at most. Send to `/talk` with `step=correction` and `attempt=1`.
+3. **Talk, correction.** Play `<mission>-wrong-idea.mp3` and show `mission.correction.wrongIdea[language]`. Record while the button is held, 25 seconds at most. Send to `/talk` with `step=correction` and `attempt=1`.
 4. **Talk, question.** The reply already asks the question. Record again and send `step=question`, `attempt=1`.
 5. **Good night.** Offer the read-aloud bonus, show the next pages once, then let the character sleep.
 
-If a mission has no `correction`, such as *The Pottering Pig* `m3`, show `mission.question.text[language]` and start at step 4.
+If a mission has no `correction`, such as *The Pottering Pig* `m3`, play `<mission>-question.mp3`, show `mission.question.text[language]` and start at step 4.
 
 What to do with each `/talk` reply. Check from the top:
 
@@ -65,6 +65,28 @@ Errors come as `{ error }`:
 | `daily_limit` | "Lalita is asleep for today. Keep reading your book!" Use the book's character name. |
 | `language_not_ready` | Offer English. |
 | `bad_request` | A bug in the app. Check the fields. |
+
+## Voice files
+
+The character's lines from before the reader speaks are ready as MP3 files, so they play at once and use no Sarvam credits. `/talk` and `/pick-card` send the voice for every later line.
+
+```
+packs/pottering-pig/voice/en-IN/m2-hook.mp3
+packs/pottering-pig/voice/en-IN/m2-wrong-idea.mp3
+packs/pottering-pig/voice/en-IN/m3-question.mp3    only when the mission has no wrong idea
+```
+
+*The Pottering Pig* has `en-IN`, `hi-IN` and `kn-IN`. The other two books have `en-IN`. Each book's `voice/lines.json` lists its files and their text.
+
+Metro needs a fixed path in each `require`, so make one map in the app:
+
+```ts
+const voices = {
+  "pottering-pig/en-IN/m2-hook": require("../../../packs/pottering-pig/voice/en-IN/m2-hook.mp3"),
+};
+```
+
+Adjust the path to where your file is.
 
 ## Points and progress
 
