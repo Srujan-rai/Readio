@@ -3,3 +3,8 @@ project_id = "readio"
 # Guests can talk without logging in, so there is no user token to check.
 [functions.talk]
 verify_jwt = false
+
+# Off for the hackathon, because the built-in email service sends only a few messages an hour.
+# Turn it back on before a real release: without it, people can sign up with an email that is not theirs.
+[auth.email]
+enable_confirmations = false
