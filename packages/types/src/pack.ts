@@ -32,6 +32,7 @@ export type Mission = {
   };
   question: { text: LocalText; goodAnswer: string };
   newWords: string[];
+  // Always the first sentence on the page. The app says the page and never shows the line.
   readAloud: { page: number; line: string };
 };
 

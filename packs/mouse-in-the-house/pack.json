@@ -1,0 +1,166 @@
+{
+  "id": "mouse-in-the-house",
+  "title": "Mouse in the House",
+  "credit": "Written by Sowmya Rajendran, illustrated by Tanaya Vyas. © Pratham Books, 2015. First published on StoryWeaver. Missions and questions added by Readio.",
+  "license": "CC BY 4.0",
+  "bookLanguage": "en-IN",
+  "character": {
+    "id": "mouse",
+    "name": "Mouse",
+    "persona": "Mouse, a tiny, excitable mouse who lives in a busy family house and gets stories mixed up",
+    "voices": {
+      "en-IN": "ishita_en_stories",
+      "hi-IN": "roopa_hi_conversational",
+      "kn-IN": "hamsa_kn_narration"
+    }
+  },
+  "events": [
+    {
+      "id": "mouse-seen",
+      "pages": [
+        2,
+        3
+      ],
+      "action": "surprised",
+      "description": "Someone sees the mouse and screams or jumps, and cushions, curtains or plates fall."
+    },
+    {
+      "id": "family-hides",
+      "pages": [
+        4,
+        8
+      ],
+      "action": "laughing",
+      "description": "The family or the cat got scared of the mouse and ran away or hid under the bed. They were not brave and did not catch the mouse."
+    },
+    {
+      "id": "baby-wakes",
+      "pages": [
+        9,
+        9
+      ],
+      "action": "curious",
+      "description": "The shouting wakes Baby, who sees something on her pillow."
+    },
+    {
+      "id": "baby-chases-mouse",
+      "pages": [
+        10,
+        10
+      ],
+      "action": "scared",
+      "description": "Baby was happy to see the mouse, clapped, or ran after it. Baby was not scared, and the mouse was the one who ran away."
+    },
+    {
+      "id": "mouse-escapes",
+      "pages": [
+        11,
+        12
+      ],
+      "action": "running",
+      "description": "The mouse runs over the furniture and out of the door."
+    }
+  ],
+  "missions": [
+    {
+      "id": "m1",
+      "pages": [
+        2,
+        8
+      ],
+      "hook": {
+        "en-IN": "I am smaller than a slipper, but I made a very big fuss! Read pages 2 to 8. Find out what the family did when they saw me."
+      },
+      "correction": {
+        "eventId": "family-hides",
+        "wrongIdea": {
+          "en-IN": "I remember! The grown-ups were so brave. They caught me at once!"
+        },
+        "lookAgain": {
+          "en-IN": "Hmm, did they really? Can you look at pages 5 and 7 again?"
+        },
+        "praise": {
+          "en-IN": "Oh! So they were scared of little me!"
+        },
+        "cards": [
+          {
+            "eventId": "family-hides",
+            "label": {
+              "en-IN": "They ran and hid under the bed."
+            }
+          },
+          {
+            "eventId": null,
+            "label": {
+              "en-IN": "They caught the mouse."
+            }
+          }
+        ]
+      },
+      "question": {
+        "text": {
+          "en-IN": "Why do you think they were so scared of little me?"
+        },
+        "goodAnswer": "Any sensible reason, such as: mice surprise people, move fast, or everyone was shouting so everyone got scared."
+      },
+      "newWords": [
+        "fled",
+        "leaping"
+      ],
+      "readAloud": {
+        "page": 2,
+        "line": "There was a mouse in the house."
+      }
+    },
+    {
+      "id": "m2",
+      "pages": [
+        9,
+        12
+      ],
+      "hook": {
+        "en-IN": "Just one person in that house surprised me. Read pages 9 to 12. Find out who, and what they did."
+      },
+      "correction": {
+        "eventId": "baby-chases-mouse",
+        "wrongIdea": {
+          "en-IN": "I know! Baby was scared of me and hid under the bed!"
+        },
+        "lookAgain": {
+          "en-IN": "Hmm, was that Baby? Can you look at page 10 again?"
+        },
+        "praise": {
+          "en-IN": "Oh! Now I remember why I ran so fast!"
+        },
+        "cards": [
+          {
+            "eventId": "baby-chases-mouse",
+            "label": {
+              "en-IN": "Baby clapped and ran after the mouse."
+            }
+          },
+          {
+            "eventId": null,
+            "label": {
+              "en-IN": "Baby hid under the bed."
+            }
+          }
+        ]
+      },
+      "question": {
+        "text": {
+          "en-IN": "Why was Baby not scared like the others?"
+        },
+        "goodAnswer": "Any sensible reason, such as: Baby was too little to be afraid, thought the mouse was fun, or had not learned to fear mice."
+      },
+      "newWords": [
+        "scurrying",
+        "tumbling"
+      ],
+      "readAloud": {
+        "page": 10,
+        "line": "It had two eyes, four feet, and a long tail."
+      }
+    }
+  ]
+}

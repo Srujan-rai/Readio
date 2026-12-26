@@ -1,0 +1,175 @@
+{
+  "id": "ammachis-amazing-machines",
+  "title": "Ammachi's Amazing Machines",
+  "credit": "Written and illustrated by Rajiv Eipe. © Pratham Books, 2017. First published on StoryWeaver. Missions and questions added by Readio.",
+  "license": "CC BY 4.0",
+  "bookLanguage": "en-IN",
+  "character": {
+    "id": "ammachi",
+    "name": "Ammachi",
+    "persona": "Ammachi, a playful, warm grandmother who loves building machines and gets stories mixed up",
+    "voices": {
+      "en-IN": "chandrika_en_stories",
+      "hi-IN": "shilpa_hi_narration",
+      "kn-IN": "suchitra_kn_narration"
+    }
+  },
+  "events": [
+    {
+      "id": "sooraj-asks-for-barfi",
+      "pages": [
+        2,
+        3
+      ],
+      "action": "happy",
+      "description": "Sooraj asks Ammachi to make coconut barfi, and she agrees if he helps."
+    },
+    {
+      "id": "coconuts-picked",
+      "pages": [
+        5,
+        5
+      ],
+      "action": "surprised",
+      "description": "They pick the ripe brown coconuts, which come down with a crash."
+    },
+    {
+      "id": "coconut-opened",
+      "pages": [
+        6,
+        8
+      ],
+      "action": "proud",
+      "description": "Someone opened or broke the coconut with work, tools or a machine, by taking off the husk or cracking the shell. It did not open by itself."
+    },
+    {
+      "id": "coconut-grated",
+      "pages": [
+        9,
+        9
+      ],
+      "action": "busy",
+      "description": "They grate the coconut fruit."
+    },
+    {
+      "id": "barfi-made",
+      "pages": [
+        10,
+        13
+      ],
+      "action": "happy",
+      "description": "They cooked the coconut, poured it on a tray, let it cool or cut it into slices. It became coconut barfi, a sweet."
+    },
+    {
+      "id": "machines-explained",
+      "pages": [
+        14,
+        15
+      ],
+      "action": "thinking",
+      "description": "The book explains the six kinds of simple machines, such as lever, wedge, pulley and screw."
+    }
+  ],
+  "missions": [
+    {
+      "id": "m1",
+      "pages": [
+        2,
+        9
+      ],
+      "hook": {
+        "en-IN": "Sooraj and I had a hard, hard coconut, and I forgot how we got inside it. Read pages 2 to 9. Find out what we did."
+      },
+      "correction": {
+        "eventId": "coconut-opened",
+        "wrongIdea": {
+          "en-IN": "I remember! The coconut just fell open all by itself!"
+        },
+        "lookAgain": {
+          "en-IN": "Hmm, that sounds too easy. Can you look at pages 6 and 8 again?"
+        },
+        "praise": {
+          "en-IN": "Oh! So that is how we did it!"
+        },
+        "cards": [
+          {
+            "eventId": "coconut-opened",
+            "label": {
+              "en-IN": "We took off the husk and cracked the shell."
+            }
+          },
+          {
+            "eventId": null,
+            "label": {
+              "en-IN": "The coconut opened by itself."
+            }
+          }
+        ]
+      },
+      "question": {
+        "text": {
+          "en-IN": "Which job looked the hardest to you, and why?"
+        },
+        "goodAnswer": "Any job from the story with any reason, such as cracking the shell because it is hard, or grating because it takes long."
+      },
+      "newWords": [
+        "husk",
+        "ripe"
+      ],
+      "readAloud": {
+        "page": 5,
+        "line": "We'll only pick the ripe ones, okay?"
+      }
+    },
+    {
+      "id": "m2",
+      "pages": [
+        10,
+        15
+      ],
+      "hook": {
+        "en-IN": "Something in my kitchen smells wonderful, but what did we make? Read pages 10 to 15. Find out for me."
+      },
+      "correction": {
+        "eventId": "barfi-made",
+        "wrongIdea": {
+          "en-IN": "I know what we made. It was a big pot of coconut soup!"
+        },
+        "lookAgain": {
+          "en-IN": "Hmm, soup in slices? Can you look at pages 11 and 12 again?"
+        },
+        "praise": {
+          "en-IN": "Oh yes! Now I can almost taste it!"
+        },
+        "cards": [
+          {
+            "eventId": "barfi-made",
+            "label": {
+              "en-IN": "We made coconut barfi."
+            }
+          },
+          {
+            "eventId": null,
+            "label": {
+              "en-IN": "We made coconut soup."
+            }
+          }
+        ]
+      },
+      "question": {
+        "text": {
+          "en-IN": "How did my machines help us?"
+        },
+        "goodAnswer": "Any sensible idea, such as: they made the work easier or faster, or a named machine helped with a named job."
+      },
+      "newWords": [
+        "pulley",
+        "wedge"
+      ],
+      "readAloud": {
+        "page": 14,
+        "line": "Ammachi's barfi was made using simple machines!"
+      }
+    }
+  ]
+}
