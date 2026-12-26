@@ -42,6 +42,17 @@ curl https://eqftcemiyxhjxtwutkgz.supabase.co/functions/v1/page-photo \
   -F packId=pottering-pig -F missionId=m2 -F "photo=@page.jpg;type=image/jpeg"
 ```
 
+## Send the reader to the next pages
+
+Do this after `next: "goodnight"`. `nextMission` gives the rest of this book first, then the next book. Keep the list of finished missions on the phone.
+
+```ts
+import { nextMission } from "@readio/logic";
+const next = nextMission(books, packId, finished, language); // { packId, mission } or null
+```
+
+Show `next.mission.hook` and its pages once, then let the character sleep. Do not start another talk until the reader says they have read the pages.
+
 ## Stuck on a word
 
 The reader wakes the character and says the word. The reply is `{ heard, word, meaning, inScript, speech }`. `word` is `null` when it is not in the book's list, and `meaning` then says so. English only for now.

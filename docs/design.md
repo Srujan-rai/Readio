@@ -15,6 +15,7 @@ Get people of all ages to read more real books. The book is the main screen; the
 2. **Read, on paper.** The app is silent and the character sleeps.
 3. **Talk, 90 seconds at most.** The character tells the story wrong, the reader corrects it, then the character asks one question and says good night.
 
+- After good night, the character names the next pages once: first the rest of this book, then a new book. (Proposed by Srujan; Deveesh to confirm.)
 - The app never shows or summarises the story.
 - A wrong answer gets no scolding, only a page to look at again.
 - After two unclear answers, the app shows two picture cards instead of asking for more speech.
