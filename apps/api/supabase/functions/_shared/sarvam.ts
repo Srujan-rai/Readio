@@ -1,16 +1,16 @@
 import type { Language } from "../../../../../packages/types/src/index.ts";
 
 const BASE_URL = "https://api.sarvam.ai";
+const WRITER_TIMEOUT_MS = 3_000;
 const WORTH_RETRYING = [429, 500, 503];
 
 export type Choice = { choice: string; confidence: number; probabilities: Record<string, number> };
 export type ChoiceQuestion = { type: "choice"; instructions: string; criteria: Record<string, string> };
-export type JsonRequest = { name: string; system: string; user: string; schema: Record<string, unknown> };
 
 export type Sarvam = {
   listen(audio: File): Promise<string>;
   decide(state: unknown, questions: Record<string, ChoiceQuestion>): Promise<Record<string, Choice>>;
-  writeJson(request: JsonRequest): Promise<unknown>;
+  writeLine(system: string, user: string): Promise<string>;
   speak(text: string, language: Language, speaker: string): Promise<string>;
 };
 
@@ -27,19 +27,19 @@ export class SarvamError extends Error {
 type Options = { apiKey: string; fetcher?: typeof fetch; retryDelayMs?: number; timeoutMs?: number };
 
 export function createSarvam({ apiKey, fetcher = fetch, retryDelayMs = 400, timeoutMs = 20_000 }: Options): Sarvam {
-  async function post(path: string, body: FormData | object, retry = true): Promise<any> {
+  async function post(path: string, body: FormData | object, { retry = true, timeout = timeoutMs } = {}): Promise<any> {
     const isForm = body instanceof FormData;
     const response = await fetcher(`${BASE_URL}${path}`, {
       method: "POST",
       headers: { "api-subscription-key": apiKey, ...(isForm ? {} : { "content-type": "application/json" }) },
       body: isForm ? body : JSON.stringify(body),
-      signal: AbortSignal.timeout(timeoutMs),
+      signal: AbortSignal.timeout(timeout),
     });
     if (response.ok) return response.json();
     await response.body?.cancel();
     if (!retry || !WORTH_RETRYING.includes(response.status)) throw new SarvamError(response.status);
     await new Promise((resolve) => setTimeout(resolve, retryDelayMs));
-    return post(path, body, false);
+    return post(path, body, { retry: false, timeout });
   }
 
   return {
@@ -56,15 +56,13 @@ export function createSarvam({ apiKey, fetcher = fetch, retryDelayMs = 400, time
       return (await post("/v2/systemone", { model: "sarvam-prism", state, questions })).answers;
     },
 
-    async writeJson({ name, system, user, schema }) {
+    async writeLine(system, user) {
       const reply = await post("/v2/chat/completions", {
-        model: "sarvam-105b",
+        model: "sarvam-105b-conversations",
         messages: [{ role: "system", content: system }, { role: "user", content: user }],
-        reasoning_effort: "low",
-        max_tokens: 2048,
-        response_format: { type: "json_schema", json_schema: { name, strict: true, schema } },
-      });
-      return JSON.parse(reply.choices[0].message.content);
+        max_tokens: 100,
+      }, { retry: false, timeout: WRITER_TIMEOUT_MS });
+      return String(reply.choices[0].message.content ?? "").trim();
     },
 
     async speak(text, language, speaker) {

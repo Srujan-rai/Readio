@@ -23,7 +23,7 @@ Get people of all ages to read more real books. The book is the main screen; the
 ## People
 
 - **All ages.** Children play through a parent area with consent and a PIN.
-- **No login needed.** Guest progress stays on the phone; the server saves nothing about guests.
+- **No login needed.** Guest progress stays on the phone. To protect our Sarvam credits, the server counts calls for one day against a scrambled code made from the network address. It never stores the address or anything the guest says.
 - **Login only for the leaderboard**, for people 18 and over: email, password and a nickname.
 
 ## Points
@@ -43,10 +43,9 @@ Each mission counts once, keeping the best result. Time, extra talk and repeats 
 The app sends one recording to `/talk` and gets one reply. The function keeps nothing between calls.
 
 1. **Saaras v4** turns speech into text.
-2. **Prism** checks safety and picks the story event the reader described.
-3. If Prism is unsure, **Sarvam-105B** picks the event.
-4. If the event is right, Sarvam-105B writes one short, happy reply. Every other reply is fixed text.
-5. **Bulbul v4 Flash** speaks the reply.
+2. **Prism** checks safety, checks that the reader is telling the story, and picks the event they described. In live tests Sarvam-105B could be talked into giving points, so it does not judge.
+3. If the event is right, **Sarvam-105B Conversations** writes one short, happy reply. It sees only what the reader said and has 3 seconds. Every other reply is fixed text.
+4. **Bulbul v4 Flash** speaks the reply.
 
 The models see only events from pages the reader has finished, so they cannot spoil the rest. A worrying answer always gets a fixed reply that points to a trusted adult.
 
@@ -67,6 +66,8 @@ Types live in `packages/types`: `api.ts` for `/talk`, `pack.ts` for books. Chang
 | `newWords` | Words from these pages worth showing |
 | `next` | `continue`, `cards`, `goodnight` or `trusted_adult` |
 | `points` | Points earned by this reply |
+
+Errors: `bad_request`, `language_not_ready`, `daily_limit` (the credits limit for today is reached) and `try_again`.
 
 On the `correction` step, `continue` with an `eventId` means move to the question. `continue` without one means try again.
 

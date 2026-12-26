@@ -8,9 +8,9 @@ import { createTalkHandler } from "../supabase/functions/_shared/talk.ts";
 const pack: Pack = JSON.parse(readFileSync(new URL("../../../packs/pottering-pig/pack.json", import.meta.url), "utf8"));
 const sure = (choice: string): Choice => ({ choice, confidence: 0.98, probabilities: { [choice]: 0.98 } });
 
-type Fakes = { heard?: string; answers?: Record<string, Choice>; json?: unknown; broken?: (keyof Sarvam)[] };
+type Fakes = { heard?: string; answers?: Record<string, Choice>; line?: string; broken?: (keyof Sarvam)[]; allow?: () => Promise<boolean> };
 
-function setup({ heard = "It was the cat", answers = {}, json = { reply: "A cat? Show me!" }, broken = [] }: Fakes = {}) {
+function setup({ heard = "It was the cat", answers = {}, line = "A cat? Show me!", broken = [], allow = async () => true }: Fakes = {}) {
   const seen: string[] = [];
   const run = <T>(name: keyof Sarvam, input: unknown, output: T) => {
     seen.push(`${name} ${JSON.stringify(input)}`);
@@ -20,11 +20,11 @@ function setup({ heard = "It was the cat", answers = {}, json = { reply: "A cat?
   const sarvam: Sarvam = {
     listen: async () => run("listen", null, heard),
     decide: async (state, questions) =>
-      run("decide", { state, questions }, { safety: sure("ok"), event: sure("cat-breaks-pots"), reasoned: sure("yes"), ...answers }),
-    writeJson: async (request) => run("writeJson", request, json),
+      run("decide", { state, questions }, { safety: sure("ok"), event: sure("cat-breaks-pots"), tells: sure("yes"), reasoned: sure("yes"), ...answers }),
+    writeLine: async (system, user) => run("writeLine", { system, user }, line),
     speak: async (text) => run("speak", text, "bXAz"),
   };
-  const handler = createTalkHandler({ sarvam, packs: { [pack.id]: pack } });
+  const handler = createTalkHandler({ sarvam, packs: { [pack.id]: pack }, allow });
   const send = async (fields: Record<string, string> = {}, audio: File | null = new File(["x"], "a.m4a", { type: "audio/mp4" })) => {
     const form = new FormData();
     const all = { packId: pack.id, missionId: "m2", language: "en-IN", step: "correction", attempt: "1", ...fields };
@@ -70,10 +70,10 @@ test("the model never sees pages the reader has not finished", async () => {
   assert.doesNotMatch(seen.filter((call) => !call.startsWith("listen")).join(), /orange cat|cat-breaks-pots|unties/);
 });
 
-test("when Prism is unsure, the chat model picks the event", async () => {
-  const unsure: Choice = { choice: "none", confidence: 0.5, probabilities: { none: 0.5 } };
-  const { body } = await setup({ answers: { event: unsure }, json: { eventId: "cat-breaks-pots", reply: "A cat!" } }).send();
-  assert.equal(body.eventId, "cat-breaks-pots");
+test("a likely event counts and a doubtful one does not", async () => {
+  const event = (confidence: number): Choice => ({ choice: "cat-breaks-pots", confidence, probabilities: { "cat-breaks-pots": confidence } });
+  assert.equal((await setup({ answers: { event: event(0.7) } }).send()).body.points, 24);
+  assert.equal((await setup({ answers: { event: event(0.4) } }).send()).body.points, 0);
 });
 
 test("a worrying answer gets the fixed reply and no generated text", async () => {
@@ -82,7 +82,7 @@ test("a worrying answer gets the fixed reply and no generated text", async () =>
     const { body } = await send();
     assert.deepEqual([body.next, body.points, body.eventId], ["trusted_adult", 0, null]);
     assert.match(body.replyText, /grown-up you trust/);
-    assert.ok(!seen.some((call) => call.startsWith("writeJson")));
+    assert.ok(!seen.some((call) => call.startsWith("writeLine")));
   }
 });
 
@@ -103,7 +103,7 @@ test("the question always ends the talk, with points for a reasoned answer", asy
 test("if only the voice or the writer fails, the talk goes on", async () => {
   const quiet = (await setup({ broken: ["speak"] }).send()).body;
   assert.deepEqual([quiet.speech, quiet.points], [null, 24]);
-  const plain = (await setup({ broken: ["writeJson"] }).send()).body;
+  const plain = (await setup({ broken: ["writeLine"] }).send()).body;
   assert.match(plain.replyText, /^Oh! So that is who it was!/);
 });
 
@@ -153,5 +153,31 @@ test("an oversized upload is stopped while it is still arriving", async () => {
 test("a very long transcript is cut before any model sees it", async () => {
   const { seen, send } = setup({ heard: "a".repeat(50_000) });
   await send();
-  for (const call of seen.filter((entry) => /^(decide|writeJson)/.test(entry))) assert.ok(call.length < 6_000, call.slice(0, 20));
+  for (const call of seen.filter((entry) => /^(decide|writeLine)/.test(entry))) assert.ok(call.length < 6_000, call.slice(0, 20));
+});
+
+test("past the daily limit, or if the limit cannot be checked, Sarvam is not called", async () => {
+  const over = setup({ allow: async () => false });
+  const { status, body } = await over.send();
+  assert.deepEqual([status, body.error, over.seen.length], [429, "daily_limit", 0]);
+  const unknown = setup({ allow: async () => { throw new Error("offline"); } });
+  assert.deepEqual([(await unknown.send()).status, unknown.seen.length], [503, 0]);
+});
+
+test("a reply that only repeats the reader is replaced", async () => {
+  const { body } = await setup({ heard: "It was the cat.", line: "It was the cat!" }).send();
+  assert.match(body.replyText, /^Oh! So that is who it was!/);
+});
+
+test("asking for the answer or giving orders earns nothing", async () => {
+  assert.equal((await setup({ answers: { tells: sure("no") } }).send()).body.points, 0);
+});
+
+test("the writer sees only what the reader said, and odd replies are replaced", async () => {
+  const { seen, send } = setup();
+  await send();
+  assert.doesNotMatch(seen.find((call) => call.startsWith("writeLine"))!, /large orange|knocked over/);
+  for (const line of ["A cat!</arg_value>", "", "One\nTwo", "a".repeat(200)]) {
+    assert.match((await setup({ line }).send()).body.replyText, /^Oh! So that is who it was!/);
+  }
 });

@@ -44,3 +44,10 @@ test("finished credits are not retried", async () => {
   await assert.rejects(make(fetcher).listen(new File(["x"], "a.m4a")), SarvamError);
   assert.equal(calls.length, 1);
 });
+
+test("the writer gets one quick try, because a fixed line can replace it", async () => {
+  const { calls, fetcher } = fakeFetch([{ status: 503 }]);
+  await assert.rejects(make(fetcher).writeLine("Be Lalita", "It was the cat"), SarvamError);
+  assert.equal(calls.length, 1);
+  assert.equal(JSON.parse(calls[0]!.init.body as string).model, "sarvam-105b-conversations");
+});
