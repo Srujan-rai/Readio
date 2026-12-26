@@ -2,6 +2,7 @@ import { missionPoints, splitWords } from "../../../packages/logic/src/index.ts"
 import type {
   ApiError, Language, LocalText, Mission, Pack, StoryEvent, TalkFields, TalkReply,
 } from "../../../packages/types/src/index.ts";
+import type { Credit } from "./credits.ts";
 import { LINES } from "./lines.ts";
 import type { Choice, ChoiceQuestion, Sarvam } from "./sarvam.ts";
 
@@ -21,9 +22,14 @@ const CORS = {
   "access-control-allow-methods": "POST, OPTIONS",
 };
 
-type Deps = { sarvam: Sarvam; packs: Record<string, Pack>; allow: (request: Request) => Promise<boolean> };
+type Deps = {
+  sarvam: Sarvam;
+  packs: Record<string, Pack>;
+  allow: (request: Request) => Promise<boolean>;
+  saveCredit: (request: Request, credit: Credit) => Promise<boolean>;
+};
 type TalkRequest = Omit<TalkFields, "packId" | "missionId"> & { pack: Pack; mission: Mission; audio: File };
-type Outcome = Omit<TalkReply, "speech">;
+type Outcome = Omit<TalkReply, "speech" | "saved">;
 
 class RequestError extends Error {
   readonly code: ApiError["error"];
@@ -181,7 +187,7 @@ async function decideOutcome(request: TalkRequest, sarvam: Sarvam): Promise<Outc
   };
 }
 
-export function createTalkHandler({ sarvam, packs, allow }: Deps) {
+export function createTalkHandler({ sarvam, packs, allow, saveCredit }: Deps) {
   const send = (status: number, body: TalkReply | ApiError) => Response.json(body, { status, headers: CORS });
 
   return async function handleTalk(httpRequest: Request): Promise<Response> {
@@ -198,9 +204,14 @@ export function createTalkHandler({ sarvam, packs, allow }: Deps) {
     try {
       if (!(await allow(httpRequest))) return send(429, { error: "daily_limit" });
       const outcome = await decideOutcome(request, sarvam);
-      const { pack, language } = request;
-      const speech = await sarvam.speak(outcome.replyText, language, pack.character.voices[language]).catch(() => null);
-      return send(200, { ...outcome, speech });
+      const { pack, mission, language, step } = request;
+      const { points } = outcome;
+      const pages = mission.pages[1] - mission.pages[0] + 1;
+      const [speech, saved] = await Promise.all([
+        sarvam.speak(outcome.replyText, language, pack.character.voices[language]).catch(() => null),
+        points > 0 && saveCredit(httpRequest, { packId: pack.id, missionId: mission.id, pages, proof: step, points }).catch(() => false),
+      ]);
+      return send(200, { ...outcome, speech, saved });
     } catch (error) {
       // Log the kind of failure only, never what the reader said.
       console.error("talk failed:", error instanceof Error ? error.name : "unknown", (error as { status?: number }).status ?? "");

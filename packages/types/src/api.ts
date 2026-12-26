@@ -23,6 +23,8 @@ export type TalkReply = {
   newWords: string[];
   next: TalkNext;
   points: number;
+  // True when the points were added to a logged-in reader's account.
+  saved: boolean;
 };
 
 export type ApiError = { error: "bad_request" | "language_not_ready" | "daily_limit" | "try_again" };

@@ -66,6 +66,7 @@ Types live in `packages/types`: `api.ts` for `/talk`, `pack.ts` for books. Chang
 | `newWords` | Words from these pages worth showing |
 | `next` | `continue`, `cards`, `goodnight` or `trusted_adult` |
 | `points` | Points earned by this reply |
+| `saved` | `true` when the points were added to a logged-in reader's account |
 
 Errors: `bad_request`, `language_not_ready`, `daily_limit` (the credits limit for today is reached) and `try_again`.
 

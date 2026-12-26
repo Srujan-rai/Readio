@@ -66,7 +66,7 @@ async function run({ said, mission = "m2", step = "correction", voice = ["en-IN"
     for (const [name, value] of Object.entries(fields)) form.set(name, value);
     form.set("audio", new File([clip], "clip.mp3", { type: "audio/mpeg" }));
     const start = Date.now();
-    const response = await createTalkHandler({ sarvam, packs: { [pack.id]: pack }, allow: async () => true })(new Request("http://local", { method: "POST", body: form }));
+    const response = await createTalkHandler({ sarvam, packs: { [pack.id]: pack }, allow: async () => true, saveCredit: async () => false })(new Request("http://local", { method: "POST", body: form }));
     const total = Date.now() - start;
     const reply = (await response.json()) as TalkReply;
     const got = step === "question" ? (reply.points > 0 ? "points" : "no points") : (reply.eventId ?? reply.next);

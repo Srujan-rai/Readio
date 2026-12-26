@@ -8,9 +8,9 @@ import { createTalkHandler } from "../../../supabase/functions/_shared/talk.ts";
 const pack: Pack = JSON.parse(readFileSync(new URL("../../../packs/pottering-pig/pack.json", import.meta.url), "utf8"));
 const sure = (choice: string): Choice => ({ choice, confidence: 0.98, probabilities: { [choice]: 0.98 } });
 
-type Fakes = { heard?: string; answers?: Record<string, Choice>; line?: string; broken?: (keyof Sarvam)[]; allow?: () => Promise<boolean> };
+type Fakes = { heard?: string; answers?: Record<string, Choice>; line?: string; broken?: (keyof Sarvam)[]; allow?: () => Promise<boolean>; save?: () => Promise<boolean> };
 
-function setup({ heard = "It was the cat", answers = {}, line = "A cat? Show me!", broken = [], allow = async () => true }: Fakes = {}) {
+function setup({ heard = "It was the cat", answers = {}, line = "A cat? Show me!", broken = [], allow = async () => true, save = async () => false }: Fakes = {}) {
   const seen: string[] = [];
   const run = <T>(name: keyof Sarvam, input: unknown, output: T) => {
     seen.push(`${name} ${JSON.stringify(input)}`);
@@ -24,7 +24,7 @@ function setup({ heard = "It was the cat", answers = {}, line = "A cat? Show me!
     writeLine: async (system, user) => run("writeLine", { system, user }, line),
     speak: async (text) => run("speak", text, "bXAz"),
   };
-  const handler = createTalkHandler({ sarvam, packs: { [pack.id]: pack }, allow });
+  const handler = createTalkHandler({ sarvam, packs: { [pack.id]: pack }, allow, saveCredit: async (_, credit) => (seen.push(`save ${JSON.stringify(credit)}`), save()) });
   const send = async (fields: Record<string, string> = {}, audio: File | null = new File(["x"], "a.m4a", { type: "audio/mp4" })) => {
     const form = new FormData();
     const all = { packId: pack.id, missionId: "m2", language: "en-IN", step: "correction", attempt: "1", ...fields };
@@ -42,7 +42,7 @@ test("the right correction gets a reply, the question and points", async () => {
   assert.deepEqual(body, {
     heard: true, eventId: "cat-breaks-pots", action: "scared",
     replyText: "A cat? Show me! Why did Mini change his mind about me?",
-    speech: "bXAz", newWords: ["pottery"], next: "continue", points: 24,
+    speech: "bXAz", newWords: ["pottery"], next: "continue", points: 24, saved: false,
   });
 });
 
@@ -180,4 +180,15 @@ test("the writer sees only what the reader said, and odd replies are replaced", 
   for (const line of ["A cat!</arg_value>", "", "One\nTwo", "a".repeat(200)]) {
     assert.match((await setup({ line }).send()).body.replyText, /^Oh! So that is who it was!/);
   }
+});
+
+test("earned points are offered for saving, and the reply says if that worked", async () => {
+  const { seen, send } = setup({ save: async () => true });
+  assert.equal((await send({ attempt: "2" })).body.saved, true);
+  assert.ok(seen.includes('save {"packId":"pottering-pig","missionId":"m2","pages":4,"proof":"correction","points":12}'));
+  const wrong = setup({ answers: { event: sure("none") }, save: async () => true });
+  assert.equal((await wrong.send()).body.saved, false);
+  assert.ok(!wrong.seen.some((call) => call.startsWith("save")));
+  const broken = await setup({ save: async () => { throw new Error("offline"); } }).send();
+  assert.deepEqual([broken.status, broken.body.points, broken.body.saved], [200, 24, false]);
 });
