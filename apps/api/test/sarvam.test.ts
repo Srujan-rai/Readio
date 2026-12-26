@@ -59,3 +59,29 @@ test("the writer gets one quick try, because a fixed line can replace it", async
   assert.equal(calls.length, 1);
   assert.equal(JSON.parse(calls[0]!.init.body as string).model, "sarvam-105b-conversations");
 });
+
+test("transcribe keeps the words as they were read", async () => {
+  const { calls, fetcher } = fakeFetch([{ body: { transcript: "ललिता" } }]);
+  assert.equal(await make(fetcher).transcribe(new File(["x"], "a.m4a"), "hi-IN"), "ललिता");
+  const form = calls[0]!.init.body as FormData;
+  assert.deepEqual([form.get("language_code"), form.get("mode")], ["hi-IN", "transcribe"]);
+});
+
+test("readPage waits for the job and joins the text on the page", async () => {
+  const { calls, fetcher } = fakeFetch([
+    { status: 201, body: { job_id: "job-1", status: "pending" } },
+    { body: { status: "running" } },
+    { body: { status: "completed" } },
+    { body: { documents: [{ pages: [{ blocks: [{ text: "All day" }, { text: "Mini works" }] }] }] } },
+  ]);
+  const text = await createSarvam({ apiKey: "k", fetcher, pollMs: 0 }).readPage(new File(["x"], "p.jpg"), "en-IN");
+  assert.equal(text, "All day\nMini works");
+  assert.deepEqual(calls.map(({ url }) => url.replace("https://api.sarvam.ai/doc-ai/v1/job/", "")), ["parse", "job-1/status", "job-1/status", "job-1/results"]);
+});
+
+test("readPage gives up on a failed or endless job", async () => {
+  const failed = fakeFetch([{ body: { job_id: "j" } }, { body: { status: "failed" } }]);
+  assert.equal(await createSarvam({ apiKey: "k", fetcher: failed.fetcher, pollMs: 0 }).readPage(new File(["x"], "p.jpg"), "en-IN"), "");
+  const endless = fakeFetch([{ body: { job_id: "j" } }, { body: { status: "running" } }]);
+  await assert.rejects(createSarvam({ apiKey: "k", fetcher: endless.fetcher, pollMs: 0 }).readPage(new File(["x"], "p.jpg"), "en-IN"), SarvamError);
+});

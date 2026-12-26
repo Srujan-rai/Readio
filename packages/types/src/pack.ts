@@ -32,8 +32,12 @@ export type Mission = {
   };
   question: { text: LocalText; goodAnswer: string };
   newWords: string[];
+  // Always the first sentence on the page. The app says the page and never shows the line.
   readAloud: { page: number; line: string };
 };
+
+// `inScript` shows how the word sounds, in letters the reader knows.
+export type BookWord = { word: string; meaning: LocalText; inScript: Partial<Record<Language, string>> };
 
 export type Pack = {
   id: string;
@@ -44,4 +48,5 @@ export type Pack = {
   character: { id: string; name: string; persona: string; voices: Record<Language, string> };
   events: StoryEvent[];
   missions: Mission[];
+  words: BookWord[];
 };

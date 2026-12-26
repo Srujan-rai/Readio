@@ -2,7 +2,7 @@ export function splitWords(text: string): string[] {
   return text.normalize("NFC").toLowerCase().match(/[\p{L}\p{M}\p{N}]+/gu) ?? [];
 }
 
-function editDistance(a: string[], b: string[]): number {
+export function editDistance(a: string[], b: string[]): number {
   let row = Array.from({ length: b.length + 1 }, (_, i) => i);
   a.forEach((letter, i) => {
     const next = [i + 1];

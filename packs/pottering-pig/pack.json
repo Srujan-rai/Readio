@@ -224,5 +224,77 @@
         "line": "Then Lalita goes right back to doing pig-headed things."
       }
     }
+  ],
+  "words": [
+    {
+      "word": "potter",
+      "meaning": {
+        "en-IN": "A person who makes pots out of clay."
+      },
+      "inScript": {}
+    },
+    {
+      "word": "pottery",
+      "meaning": {
+        "en-IN": "A place where clay pots are made."
+      },
+      "inScript": {}
+    },
+    {
+      "word": "shattered",
+      "meaning": {
+        "en-IN": "Broken into many small pieces."
+      },
+      "inScript": {}
+    },
+    {
+      "word": "whimpers",
+      "meaning": {
+        "en-IN": "Makes soft, sad crying sounds."
+      },
+      "inScript": {}
+    },
+    {
+      "word": "whines",
+      "meaning": {
+        "en-IN": "Makes a long, high, unhappy sound."
+      },
+      "inScript": {}
+    },
+    {
+      "word": "bougainvillea",
+      "meaning": {
+        "en-IN": "A climbing plant with bright, papery flowers."
+      },
+      "inScript": {}
+    },
+    {
+      "word": "vanishes",
+      "meaning": {
+        "en-IN": "Goes away suddenly."
+      },
+      "inScript": {}
+    },
+    {
+      "word": "grunts",
+      "meaning": {
+        "en-IN": "Makes a short, low sound, like a pig."
+      },
+      "inScript": {}
+    },
+    {
+      "word": "smashed",
+      "meaning": {
+        "en-IN": "Broken with great force."
+      },
+      "inScript": {}
+    },
+    {
+      "word": "unties",
+      "meaning": {
+        "en-IN": "Opens a knot to set something free."
+      },
+      "inScript": {}
+    }
   ]
 }
