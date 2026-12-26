@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import { test } from "node:test";
-import type { Pack } from "../../../packages/types/src/index.ts";
+import type { Language, Pack } from "../../../packages/types/src/index.ts";
 
 const root = new URL("../../../packs/", import.meta.url);
 
@@ -16,6 +16,17 @@ for (const folder of readdirSync(root)) {
       const event = pack.events.find((entry) => entry.id === correction.eventId);
       assert.ok(event && event.pages[0] >= pages[0] && event.pages[1] <= pages[1], id);
       assert.deepEqual(correction.cards.filter((card) => card.eventId === correction.eventId).length, 1, id);
+    }
+  });
+
+  test(`${folder}: a language is either complete or missing`, () => {
+    const texts = pack.missions.flatMap(({ hook, correction, question }) => [
+      hook, question.text,
+      ...(correction ? [correction.wrongIdea, correction.lookAgain, correction.praise, ...correction.cards.map(({ label }) => label)] : []),
+    ]);
+    for (const language of ["en-IN", "hi-IN", "kn-IN"] satisfies Language[]) {
+      const count = texts.filter((text) => text[language]).length;
+      assert.ok(count === texts.length || (count === 0 && language !== "en-IN"), `${language}: ${count} of ${texts.length}`);
     }
   });
 }

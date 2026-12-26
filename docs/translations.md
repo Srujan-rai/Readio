@@ -1,6 +1,6 @@
-# Hindi and Kannada lines to check
+# Hindi and Kannada lines
 
-Draft for *The Pottering Pig*. Srujan checks these; they are not live yet.
+For *The Pottering Pig*. Approved by Srujan on Dec 26, 2026, and copied into `pack.json` and `lines.ts`. Change those files too if you edit a line here.
 Lalita (a female pig) is speaking. Mini is a man. Edit any line directly, and keep the page numbers.
 
 Look for: does it sound like natural speech, is it easy for a child, and is it polite enough for an adult?
