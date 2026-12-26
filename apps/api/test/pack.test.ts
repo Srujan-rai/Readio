@@ -13,7 +13,8 @@ for (const folder of readdirSync(root)) {
   test(`${folder}: every answer is inside the pages the reader was given`, () => {
     assert.equal(pack.id, folder);
     assert.ok(setup.includes(`packs/${folder}/pack.json`), "the functions do not load this book");
-    for (const { id, pages, correction, readAloud } of pack.missions) {
+    for (const { id, pages, correction, readAloud, newWords } of pack.missions) {
+      for (const word of newWords) assert.ok(pack.words.some((entry) => entry.word === word), word);
       assert.ok(readAloud.page >= pages[0] && readAloud.page <= pages[1], id);
       if (!correction) continue;
       const event = pack.events.find((entry) => entry.id === correction.eventId);

@@ -49,7 +49,11 @@ The app sends one recording to `/talk` and gets one reply. The function keeps no
 
 The models see only events from pages the reader has finished, so they cannot spoil the rest. A worrying answer always gets a fixed reply that points to a trusted adult.
 
-Later steps add **Translate** (drafts of Hindi and Kannada text, checked by a fluent speaker), **Transliteration** (hard words in the reader's own script) and **Vision** (page photo as proof).
+Around the talk:
+
+- **Read-aloud** and **page photo** (Sarvam Vision) both check for the first sentence on a chosen page. Either one earns the reading share.
+- **Word help** hears a word and gives a fixed, checked meaning from the book pack. In trials the chat model invented a meaning for a made-up word.
+- **Translate** and **Transliteration** draft text while we prepare a book. A fluent speaker checks it before readers see it.
 
 ## Contract
 
@@ -80,7 +84,7 @@ One folder per book: `packs/<book>/pack.json` and its art. No code is specific t
 
 ## Privacy
 
-- No audio, photos or transcripts are stored or logged.
+- We store and log no audio, photos or transcripts. Sarvam Vision runs photos as jobs on its own servers and keeps the result there for a while.
 - The Sarvam key stays in Supabase secrets.
 - Sarvam's policy says its services are not directed to under-18s and need verifiable parental consent. Demo with adult voices. Ask Sarvam before any test with children or a release to families.
 - Email confirmation is off for the hackathon. Turn it on before a real release, or people can sign up with an email that is not theirs.

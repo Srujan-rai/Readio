@@ -171,5 +171,70 @@
         "line": "Ammachi's barfi was made using simple machines!"
       }
     }
+  ],
+  "words": [
+    {
+      "word": "husk",
+      "meaning": {
+        "en-IN": "The rough outer cover of a coconut."
+      },
+      "inScript": {}
+    },
+    {
+      "word": "ripe",
+      "meaning": {
+        "en-IN": "Ready to be picked and eaten."
+      },
+      "inScript": {}
+    },
+    {
+      "word": "barfi",
+      "meaning": {
+        "en-IN": "A sweet made with sugar and often milk, cut into pieces."
+      },
+      "inScript": {}
+    },
+    {
+      "word": "grate",
+      "meaning": {
+        "en-IN": "To rub food on something rough to make tiny bits."
+      },
+      "inScript": {}
+    },
+    {
+      "word": "ingredients",
+      "meaning": {
+        "en-IN": "The things you mix to make a dish."
+      },
+      "inScript": {}
+    },
+    {
+      "word": "lever",
+      "meaning": {
+        "en-IN": "A bar that helps you lift or open heavy things."
+      },
+      "inScript": {}
+    },
+    {
+      "word": "wedge",
+      "meaning": {
+        "en-IN": "A tool with a thin edge that splits things apart."
+      },
+      "inScript": {}
+    },
+    {
+      "word": "pulley",
+      "meaning": {
+        "en-IN": "A wheel with a rope that helps you lift things."
+      },
+      "inScript": {}
+    },
+    {
+      "word": "axle",
+      "meaning": {
+        "en-IN": "The rod in the middle that a wheel turns on."
+      },
+      "inScript": {}
+    }
   ]
 }

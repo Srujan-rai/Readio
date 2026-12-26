@@ -162,5 +162,63 @@
         "line": "It had two eyes, four feet, and a long tail."
       }
     }
+  ],
+  "words": [
+    {
+      "word": "fled",
+      "meaning": {
+        "en-IN": "Ran away quickly."
+      },
+      "inScript": {}
+    },
+    {
+      "word": "leaping",
+      "meaning": {
+        "en-IN": "Jumping high or far."
+      },
+      "inScript": {}
+    },
+    {
+      "word": "scurrying",
+      "meaning": {
+        "en-IN": "Running with quick, tiny steps."
+      },
+      "inScript": {}
+    },
+    {
+      "word": "tumbling",
+      "meaning": {
+        "en-IN": "Falling and rolling over."
+      },
+      "inScript": {}
+    },
+    {
+      "word": "poked",
+      "meaning": {
+        "en-IN": "Pushed with something pointed."
+      },
+      "inScript": {}
+    },
+    {
+      "word": "cushions",
+      "meaning": {
+        "en-IN": "Soft pillows for a chair or sofa."
+      },
+      "inScript": {}
+    },
+    {
+      "word": "crash",
+      "meaning": {
+        "en-IN": "A loud noise when things fall or hit."
+      },
+      "inScript": {}
+    },
+    {
+      "word": "sleepily",
+      "meaning": {
+        "en-IN": "In a tired way, as if you want to sleep."
+      },
+      "inScript": {}
+    }
   ]
 }

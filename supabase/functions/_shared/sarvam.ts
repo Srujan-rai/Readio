@@ -2,6 +2,7 @@ import type { Language } from "../../../packages/types/src/index.ts";
 
 const BASE_URL = "https://api.sarvam.ai";
 const WRITER_TIMEOUT_MS = 3_000;
+const MAX_POLLS = 40;
 const WORTH_RETRYING = [429, 500, 503];
 
 export type Choice = { choice: string; confidence: number; probabilities: Record<string, number> };
@@ -15,6 +16,8 @@ export type Sarvam = {
   decide(state: unknown, questions: Record<string, ChoiceQuestion>): Promise<Record<string, Choice>>;
   writeLine(system: string, user: string): Promise<string>;
   speak(text: string, language: Language, speaker: string): Promise<string>;
+  // All text on a photographed page, or nothing if it could not be read.
+  readPage(photo: File, language: Language): Promise<string>;
 };
 
 export class SarvamError extends Error {
@@ -27,9 +30,9 @@ export class SarvamError extends Error {
   }
 }
 
-type Options = { apiKey: string; fetcher?: typeof fetch; retryDelayMs?: number; timeoutMs?: number };
+type Options = { apiKey: string; fetcher?: typeof fetch; retryDelayMs?: number; timeoutMs?: number; pollMs?: number };
 
-export function createSarvam({ apiKey, fetcher = fetch, retryDelayMs = 400, timeoutMs = 20_000 }: Options): Sarvam {
+export function createSarvam({ apiKey, fetcher = fetch, retryDelayMs = 400, timeoutMs = 20_000, pollMs = 1_000 }: Options): Sarvam {
   async function post(path: string, body: FormData | object, { retry = true, timeout = timeoutMs } = {}): Promise<any> {
     const isForm = body instanceof FormData;
     const response = await fetcher(`${BASE_URL}${path}`, {
@@ -43,6 +46,16 @@ export function createSarvam({ apiKey, fetcher = fetch, retryDelayMs = 400, time
     if (!retry || !WORTH_RETRYING.includes(response.status)) throw new SarvamError(response.status);
     await new Promise((resolve) => setTimeout(resolve, retryDelayMs));
     return post(path, body, { retry: false, timeout });
+  }
+
+  async function get(path: string): Promise<any> {
+    const response = await fetcher(`${BASE_URL}${path}`, {
+      headers: { "api-subscription-key": apiKey },
+      signal: AbortSignal.timeout(timeoutMs),
+    });
+    if (response.ok) return response.json();
+    await response.body?.cancel();
+    throw new SarvamError(response.status);
   }
 
   async function hear(audio: File, languageCode: Language | "unknown", mode: "transcribe" | "translate"): Promise<string> {
@@ -83,6 +96,24 @@ export function createSarvam({ apiKey, fetcher = fetch, retryDelayMs = 400, time
         output_audio_codec: "mp3",
       });
       return reply.audios[0];
+    },
+
+    async readPage(photo, language) {
+      const form = new FormData();
+      form.set("file", photo);
+      form.set("language", language);
+      form.set("output_format", "md");
+      const job = `/doc-ai/v1/job/${(await post("/doc-ai/v1/job/parse", form)).job_id}`;
+      for (let poll = 0; poll < MAX_POLLS; poll += 1) {
+        await new Promise((resolve) => setTimeout(resolve, pollMs));
+        const { status } = await get(`${job}/status`);
+        if (status === "failed" || status === "rejected") return "";
+        if (status !== "completed" && status !== "partially_completed") continue;
+        const { documents } = await get(`${job}/results`);
+        const blocks = documents.flatMap(({ pages }: any) => pages).flatMap(({ blocks }: any) => blocks ?? []);
+        return blocks.map(({ text }: any) => text ?? "").join("\n").trim();
+      }
+      throw new SarvamError(504);
     },
   };
 }

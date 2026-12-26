@@ -18,3 +18,6 @@ export const LINES = {
     "kn-IN": "ನನಗೆ ಹೇಳಿದ್ದಕ್ಕೆ ಧನ್ಯವಾದ. ಇದು ಮುಖ್ಯವಾದ ವಿಷಯ ಅನಿಸುತ್ತೆ. ನೀವು ನಂಬುವ ದೊಡ್ಡವರ ಹತ್ತಿರ ಈಗಲೇ ಇದರ ಬಗ್ಗೆ ಮಾತಾಡಿ.",
   },
 } satisfies Record<string, LocalText>;
+
+// Kept apart from LINES, so a language can be ready for talking before it is ready for word help.
+export const UNKNOWN_WORD: LocalText = { "en-IN": "I do not know that word. Can you ask someone near you?" };

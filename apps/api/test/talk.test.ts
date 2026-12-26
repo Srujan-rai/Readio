@@ -24,6 +24,7 @@ function setup({ heard = "It was the cat", answers = {}, line = "A cat? Show me!
       run("decide", { state, questions }, { safety: sure("ok"), event: sure("cat-breaks-pots"), tells: sure("yes"), reasoned: sure("yes"), ...answers }),
     writeLine: async (system, user) => run("writeLine", { system, user }, line),
     speak: async (text) => run("speak", text, "bXAz"),
+    readPage: async () => run("readPage", null, ""),
   };
   const handler = createTalkHandler({ sarvam, packs: { [book.id]: book }, allow, saveCredit: async (_, credit) => (seen.push(`save ${JSON.stringify(credit)}`), save()) });
   const send = async (fields: Record<string, string> = {}, audio: File | null = new File(["x"], "a.m4a", { type: "audio/mp4" })) => {

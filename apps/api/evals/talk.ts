@@ -101,6 +101,7 @@ async function run({ said, book = "pottering-pig", mission = "m2", step = "corre
   let decided = "";
   const sarvam: Sarvam = {
     transcribe: real.transcribe,
+    readPage: real.readPage,
     listen: timed("listen", async (...args) => (heard = await real.listen(...args))),
     decide: timed("decide", async (state, questions) => {
       const answers = await real.decide(state, questions);
