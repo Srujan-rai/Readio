@@ -21,9 +21,9 @@ curl https://eqftcemiyxhjxtwutkgz.supabase.co/functions/v1/talk \
 ## Work on it
 
 ```sh
-npm test                                                     # free, uses fake Sarvam replies
+pnpm test                                                    # free, uses fake Sarvam replies
 node --env-file=apps/api/.env apps/api/evals/talk.ts         # uses Sarvam credits
-npx supabase functions deploy talk --use-api                 # after `supabase login` and `supabase link`
+pnpm supabase functions deploy talk --use-api                 # after `supabase login` and `supabase link`
 ```
 
 `apps/api/.env` holds `SARVAM_API_KEY` and is never committed.
