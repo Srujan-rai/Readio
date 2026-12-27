@@ -1,15 +1,39 @@
 # Readio app: guide for Deveesh
 
-What the backend and shared code give you, and what the app needs to do. For `curl` examples of every endpoint, see [`apps/api/README.md`](../api/README.md). For the reasons behind it, see [`docs/design.md`](../../docs/design.md).
+What the backend and shared code give you, and what the app does with them. For `curl` examples of every endpoint, see [`apps/api/README.md`](../api/README.md). For the reasons behind it, see [`docs/design.md`](../../docs/design.md).
 
-## Build in this order
+## Run it
 
-1. **Main path:** pick a book, hook, read, talk, picture cards, good night, next pages.
-2. My books and badges.
-3. Read-aloud bonus, then login and leaderboard, then the parent area.
-4. Last, or skip: page photo and word help.
+```sh
+pnpm install
+cd apps/mobile
+pnpm start        # scan the code with Expo Go, or press w for the browser
+```
 
-Also needed: show each book's `credit` and `license` from its pack. The license requires it.
+## What is built
+
+Srujan made a first version of the main path on Dec 27, so that we have something to test. Change anything you like, or replace a screen with yours.
+
+| Screen or part | File in `src/` |
+|---|---|
+| My books, language, badges, credits | `features/(library)/bookshelf/Bookshelf.tsx` |
+| Hook and reading | `features/(reading)/mission/MissionScreen.tsx` |
+| Talk and picture cards | `features/(reading)/talk/Talk.tsx` |
+| Good night, read-aloud bonus, next pages | `features/(reading)/talk/GoodNight.tsx` |
+| Steps of the talk, with tests | `features/(reading)/talk/talkFlow.ts` |
+| Points and progress saved on the phone, with tests | `features/shared/` |
+| Backend calls, recorder, voice | `services/` |
+| Colours of each book | `theme/theme.ts` |
+
+The whole path was tested in Chrome against the live backend, with a recorded voice in place of the microphone. The Android bundle builds. **It has not run on a real phone yet.**
+
+Still to do:
+
+1. Try it on Android and iPhone: recording, playing the voice, and going back.
+2. Your character art and movement. `action` in each reply says what the puppet should do.
+3. Hindi and Kannada for buttons and labels. Only the character's lines are translated now.
+4. Parent area with consent and a PIN, then login and leaderboard.
+5. Last, or skip: page photo and word help.
 
 ## What is ready
 
@@ -29,7 +53,7 @@ Base URL: `https://eqftcemiyxhjxtwutkgz.supabase.co/functions/v1`. Request and r
 
 **Not ready:**
 
-- **Pictures and character art.** None are in the repo.
+- **Character art that moves.** `pictures` in `packs/index.ts` has a cover and a still character for each book, cropped from the CC BY books.
 - **Hindi and Kannada for books 2 and 3.** `hook[language]` is missing until Srujan has checked the text, so hide a book when its first mission has no `hook` in the reader's language.
 
 ## One mission, screen by screen
@@ -81,7 +105,7 @@ packs/pottering-pig/voice/en-IN/m3-question.mp3    only when the mission has no 
 [`packs/index.ts`](../../packs/index.ts) lists every book and voice for the app. A script makes it, so do not edit it.
 
 ```ts
-import { books, voices } from "../../packs";   // adjust to where your file is
+import { books, pictures, voices } from "../../packs";   // adjust to where your file is
 
 const sound = voices[`${packId}/${language}/${missionId}-hook`]; // undefined when there is no voice yet
 ```
@@ -131,17 +155,6 @@ const next = nextMission(books, packId, finished, language);
 - A finished book can still have a mission left. *The Pottering Pig* `m3` is reading the whole book aloud to someone, and `nextMission` still offers it.
 
 Give no badges for time, streaks or opening the app. The goal is pages read, not app time.
-
-## Set up
-
-Add this to `dependencies` in the app's `package.json`, then run `pnpm install`:
-
-```json
-"@readio/logic": "workspace:*",
-"@readio/types": "workspace:*"
-```
-
-The shared code is TypeScript with `.ts` in its imports, so set `"allowImportingTsExtensions": true` and `"noEmit": true` in `tsconfig.json`. Tested on Dec 26 with an Expo 58 blank TypeScript app: `expo export` for Android bundled the shared packages, all three books and the voice files, with no Metro config. It has not run on a phone yet.
 
 ## Rules to keep
 
