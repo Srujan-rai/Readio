@@ -5,7 +5,7 @@ import { useState } from "react";
 import { StyleSheet, Text, View } from "react-native";
 import { books } from "../../../../../../packs";
 import { readAloud } from "../../../services/backend/backend";
-import type { Recording } from "../../../services/speech-listener/useRecorder";
+import type { Recording } from "../../../services/speech-listener/holdToRecord";
 import { colors, lookOf } from "../../../theme/theme";
 import { Button } from "../../shared/Button";
 import { useReader } from "../../shared/ReaderProvider";

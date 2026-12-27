@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { ActivityIndicator, Image, StyleSheet, Text, View } from "react-native";
 import { pictures, voices } from "../../../../../../packs";
 import { pickCard, talk } from "../../../services/backend/backend";
-import type { Recording } from "../../../services/speech-listener/useRecorder";
+import type { Recording } from "../../../services/speech-listener/holdToRecord";
 import { play, playSpeech } from "../../../services/speech-speaker/speaker";
 import { colors, lookOf } from "../../../theme/theme";
 import { Button } from "../../shared/Button";

@@ -1,7 +1,7 @@
 import type {
   ApiError, PickCardFields, ReadAloudFields, ReadAloudReply, TalkFields, TalkReply,
 } from "@readio/types";
-import type { Recording } from "../speech-listener/useRecorder";
+import type { Recording } from "../speech-listener/holdToRecord";
 
 const BASE_URL = "https://eqftcemiyxhjxtwutkgz.supabase.co/functions/v1";
 const TIMEOUT_MS = 40_000;

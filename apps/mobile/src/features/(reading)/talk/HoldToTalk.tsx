@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from "react";
-import { Pressable, StyleSheet, Text } from "react-native";
-import { LONGEST_MS, useRecorder, type Recording } from "../../../services/speech-listener/useRecorder";
+import { AppState, Pressable, StyleSheet, Text } from "react-native";
+import type { Recording } from "../../../services/speech-listener/holdToRecord";
+import { LONGEST_MS, recorder } from "../../../services/speech-listener/recorder";
 import type { BookLook } from "../../../theme/theme";
 
 type Props = { look: BookLook; onRecorded: (recording: Recording) => void; onProblem: (message: string) => void };
 
 export function HoldToTalk({ look, onRecorded, onProblem }: Props) {
-  const recorder = useRecorder();
   const [isHeld, setIsHeld] = useState(false);
   const limit = useRef<ReturnType<typeof setTimeout>>(undefined);
   const isRecording = useRef(false);
@@ -29,10 +29,31 @@ export function HoldToTalk({ look, onRecorded, onProblem }: Props) {
     isRecording.current = true;
     setIsHeld(true);
     limit.current = setTimeout(release, LONGEST_MS);
-    recorder.start().catch(() => {});
+    recorder.start().catch(() => {
+      isRecording.current = false;
+      clearTimeout(limit.current);
+      setIsHeld(false);
+      onProblem("The microphone did not work. Try once more.");
+    });
   };
 
-  useEffect(() => () => clearTimeout(limit.current), []);
+  // Leaving the screen or the app stops the microphone and deletes what was said.
+  useEffect(() => {
+    const discard = () => {
+      isRecording.current = false;
+      clearTimeout(limit.current);
+      recorder.discard().catch(() => {});
+    };
+    const appState = AppState.addEventListener("change", (state) => {
+      if (state !== "background") return;
+      setIsHeld(false);
+      discard();
+    });
+    return () => {
+      appState.remove();
+      discard();
+    };
+  }, []);
 
   return (
     <Pressable

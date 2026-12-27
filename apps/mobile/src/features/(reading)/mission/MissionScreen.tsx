@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { Image, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { pictures, voices } from "../../../../../../packs";
-import { askForMicrophone } from "../../../services/speech-listener/useRecorder";
+import { askForMicrophone } from "../../../services/speech-listener/recorder";
 import { play, stopSpeaking } from "../../../services/speech-speaker/speaker";
 import { colors, LARGEST_WIDTH, lookOf } from "../../../theme/theme";
 import { Button } from "../../shared/Button";
