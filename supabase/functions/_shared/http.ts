@@ -67,11 +67,19 @@ export function findMission(packs: Record<string, Pack>, packId: unknown, missio
   return { pack, mission };
 }
 
+// Phones and browsers use many names for these two formats, and Sarvam refuses most of them.
+function soundType(type: string): string {
+  const [name = ""] = type.toLowerCase().split(";");
+  if (/^audio\/(x-)?(m4a|mp4a-latm)$/.test(name)) return "audio/mp4";
+  return name === "video/webm" ? "audio/webm" : name;
+}
+
 export function readAudio(form: FormData): File {
   const audio = form.get("audio");
   if (!(audio instanceof File) || audio.size === 0 || audio.size > MAX_AUDIO_BYTES) throw new RequestError();
-  if (!/^(audio\/|video\/webm)/.test(audio.type)) throw new RequestError();
-  return audio;
+  const type = soundType(audio.type);
+  if (!type.startsWith("audio/")) throw new RequestError();
+  return new File([audio], "answer", { type });
 }
 
 // Only languages whose every spoken line has been checked are allowed.
