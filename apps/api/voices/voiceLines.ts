@@ -26,6 +26,11 @@ ${imports.join("\n")}
 
 export const books = [${packs.map((_, index) => `book${index + 1}`).join(", ")}] as unknown as Pack[];
 
+// Cropped from each book's cover. Show the book's credit in the app.
+export const pictures: Record<string, { cover: number; character: number }> = {
+${packs.map(({ id }) => `  "${id}": { cover: require("./${id}/cover.jpg"), character: require("./${id}/character.jpg") },`).join("\n")}
+};
+
 // Key: <book>/<language>/<mission>-<hook, wrong-idea or question>
 export const voices: Record<string, number> = {
 ${voices.join("\n")}

@@ -6,6 +6,13 @@ import book3 from "./mouse-in-the-house/pack.json";
 
 export const books = [book1, book2, book3] as unknown as Pack[];
 
+// Cropped from each book's cover. Show the book's credit in the app.
+export const pictures: Record<string, { cover: number; character: number }> = {
+  "pottering-pig": { cover: require("./pottering-pig/cover.jpg"), character: require("./pottering-pig/character.jpg") },
+  "ammachis-amazing-machines": { cover: require("./ammachis-amazing-machines/cover.jpg"), character: require("./ammachis-amazing-machines/character.jpg") },
+  "mouse-in-the-house": { cover: require("./mouse-in-the-house/cover.jpg"), character: require("./mouse-in-the-house/character.jpg") },
+};
+
 // Key: <book>/<language>/<mission>-<hook, wrong-idea or question>
 export const voices: Record<string, number> = {
   "pottering-pig/en-IN/m1-hook": require("./pottering-pig/voice/en-IN/m1-hook.mp3"),
